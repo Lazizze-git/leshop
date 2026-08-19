@@ -17,7 +17,7 @@
   padding: var(--sp-6);
 }
 
-/* Filet de tête à gauche, signature à droite, titre en dessous. */
+/* Filet de tête, puis le titre, puis le symbole. */
 .outro__rule {
   grid-column: 1;
   grid-row: 1;
@@ -29,25 +29,14 @@
   grid-row: 2;
 }
 
-/* Signature de fin. Elle reste sous le titre en poids visuel :
-   un chiffre ne pèse jamais plus lourd que le titre qu'il suit. */
-.outro__mark {
-  grid-column: 2;
-  grid-row: 1;
-  font-size: var(--fs-plate);
-  font-weight: var(--fw-bold);
-  line-height: var(--lh-plate);
-  letter-spacing: -0.02em;
-}
-
-/* Le symbole ferme la plaque. En mobile il passe sous le titre, à gauche,
-   là où la largeur manque pour le mettre à côté. */
+/* En mobile le symbole passe sous le titre, à gauche : la largeur ne
+   permet pas de le poser à côté sans écraser le texte. */
 .outro__symbole {
   grid-column: 1;
   grid-row: 3;
   display: block;
   width: auto;
-  height: 48px;
+  height: 96px;
 }
 
 @media (min-width: 48rem) {
@@ -56,17 +45,18 @@
     gap: var(--sp-6) var(--sp-7);
   }
 
-  /* En desktop il remonte à droite du titre : le filet et le ©26 ouvrent
-     la plaque en haut, le titre et le symbole la ferment en bas. */
   .outro__title {
     grid-column: 1;
   }
 
+  /* En desktop il occupe toute la colonne de droite, sur les deux rangées :
+     le filet et le titre tiennent la gauche, le symbole tient la droite.
+     Il peut donc être bien plus grand qu'une simple signature de coin. */
   .outro__symbole {
     grid-column: 2;
-    grid-row: 2;
-    align-self: end;
+    grid-row: 1 / 3;
+    align-self: center;
     justify-self: end;
-    height: 72px;
+    height: clamp(104px, 12vw, 168px);
   }
 }
