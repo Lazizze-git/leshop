@@ -1,0 +1,153 @@
+/* ============================================================
+   ACCUEIL (2/2) — survol, composition de la grille et tenue du
+   premier écran.
+   Suite de accueil.css : à charger juste après lui.
+   Référence : DIRECTION-ARTISTIQUE.md §10.1
+   ============================================================ */
+
+/* ---------- SURVOL — vrais pointeurs seulement ---------- */
+
+@media (hover: hover) and (pointer: fine) {
+  a.cell:not(.cell--line):not(.cell--image):hover {
+    background: var(--cell-line, var(--c-text));
+    color: var(--c-ink);
+  }
+
+  a.cell:not(.cell--line):not(.cell--image):hover .cell__label {
+    color: var(--c-ink);
+    opacity: 0.78;
+  }
+
+  a.cell--line:hover {
+    background: var(--c-text);
+  }
+}
+
+/* ---------- COMPOSITION ----------
+   Six cellules, trois breakpoints. Ordre dans le HTML :
+   Réalisations · Services · image · Studio · Atelier · Contact
+
+   Mobile  (2 col) : Réalisations pleine largeur, puis 2 par rang,
+                     l'image passerait sous le pli → masquée.
+   Tablette (4 col) : 2 cellules par rang, 3 rangs.
+   Desktop  (6 col) : 3 cellules par rang, 2 rangs — le premier écran. */
+
+.cell--wide {
+  grid-column: span 2;
+}
+
+@media (min-width: 48rem) {
+  .hub__grid {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  /* La case respire davantage dès qu'on a la place ; en mobile elle garde
+     16px, sans quoi les titres longs se coupent. */
+  .cell {
+    padding: var(--sp-5);
+  }
+
+  .cell__title {
+    font-size: var(--fs-h2);
+    letter-spacing: var(--ls-h2);
+  }
+
+  .cell--wide,
+  .cell--half,
+  .cell--image {
+    grid-column: span 2;
+  }
+}
+
+@media (min-width: 64rem) {
+  .cell {
+    min-height: 168px;
+  }
+}
+
+/* Les 6 colonnes n'arrivent qu'à 1200px, pas à 1024px. Entre les deux, le
+   conteneur est encore étroit alors que --fs-h2 a déjà bien grandi : une
+   case de 2 colonnes y devenait PLUS serrée qu'à 768px, et « COMMUNICATION »
+   se coupait en deux. On décale le breakpoint plutôt que de rapetisser les
+   titres, qui font la force de cette grille. */
+@media (min-width: 75rem) {
+  .hub__grid {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+
+/* ---------- PREMIER ÉCRAN ---------- */
+
+/* Mobile : le titre est masqué visuellement (conservé pour les lecteurs
+   d'écran et le référencement), les cellules tiennent à l'écran. */
+@media (max-width: 47.999rem) {
+  .landing {
+    padding-top: 56px;
+  }
+
+  .landing .hero {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  .hub {
+    padding-top: var(--sp-4);
+  }
+
+  /* 1.25rem est le plafond : au-delà, « COMMUNICATION » ne tient plus dans
+     sa colonne et se coupe en deux. La case s'agrandit, pas le titre. */
+  .cell__title {
+    font-size: 1.25rem;
+  }
+
+  /* Hors du premier écran sur mobile : la photo passerait sous le pli. */
+  .cell--image {
+    display: none;
+  }
+}
+
+/* Très petits écrans (≤ 360px) : à 320px, « COMMUNICATION » dépassait sa
+   colonne de 2px et se coupait en deux.
+
+   Deux leviers, volontairement cumulés. La chasse resserrée est la réponse
+   prévue par la DA (§6.3) — mais elle n'agit que si Archivo est chargée :
+   le repli Helvetica n'a pas d'axe de largeur et ignore `font-stretch`. La
+   réduction de corps, elle, tient dans les deux cas. */
+@media (max-width: 22.5rem) {
+  .cell__title {
+    font-stretch: 80%;
+    font-size: 1rem;
+  }
+}
+
+/* Desktop avec assez de hauteur : titre + grille remplissent la fenêtre. */
+@media (min-width: 48rem) and (min-height: 40rem) {
+  /* Hauteur MINIMALE, jamais imposée : une hauteur fixe comprimait les
+     cellules et faisait déborder les titres sur la case du dessous. */
+  .landing {
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .landing .hub {
+    flex: 1;
+    display: flex;
+    padding-bottom: var(--sp-5);
+  }
+
+  .landing .hub__grid {
+    flex: 1;
+    width: 100%;
+  }
+
+  .landing .cell {
+    min-height: 0;
+  }
+}

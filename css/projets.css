@@ -1,0 +1,69 @@
+/* ============================================================
+   PAGE 3 — RÉALISATIONS (ligne jaune)
+   La page la plus visuelle : les images touchent le noir, les
+   textes sont courts, aucune plaque de lecture (§10.4).
+   ============================================================ */
+
+/* ---------- CAS D'ÉCOLE — modèle unique ----------
+   Tous les cas ont exactement la même forme : la photo à gauche, le
+   numéro, le titre et les trois specs à droite, le tout posé sur le
+   noir. C'est la logique d'un réseau : toutes les stations se
+   ressemblent, c'est ce qui les rend lisibles. Aucun aplat de couleur —
+   la ligne 3 est signalée par la pastille, la barre de rubrique et les
+   filets au-dessus de chaque spec.
+
+   Ajouter un cas = dupliquer le bloc <article class="case section">. */
+
+.case__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.case__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+.case__content {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: center;
+}
+
+.case__id {
+  display: grid;
+  gap: var(--sp-3);
+}
+
+@media (min-width: 48rem) {
+  .case__grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    gap: var(--sp-7);
+  }
+}
+
+/* ---------- GALERIE ----------
+   Grille serrée, un seul ratio, aucun survol coloré, aucun
+   zoom : les photos ne bougent jamais (§8.3, §10.4). */
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--sp-2);
+}
+
+.gallery img {
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .gallery {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}

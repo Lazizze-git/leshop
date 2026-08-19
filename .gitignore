@@ -1,0 +1,14 @@
+# macOS
+.DS_Store
+._*
+.Spotlight-V100
+.Trashes
+
+# Éditeurs
+*.swp
+*~
+.idea/
+
+# Journaux et temporaires
+*.log
+_*.html

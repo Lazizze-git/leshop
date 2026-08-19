@@ -1,0 +1,171 @@
+/* ============================================================
+   TOKENS — Memories® Studio
+   Référence : DIRECTION-ARTISTIQUE.md §14
+   Tous les ratios de contraste en commentaire sont calculés
+   (WCAG 2.1) et vérifiés. Ne pas modifier une couleur sans
+   recalculer sa paire.
+   ============================================================ */
+
+:root {
+  color-scheme: dark;
+
+  /* ---------- NEUTRES ---------- */
+  --c-bg: #0e0d0c;           /* fond de page — unique, noir chaud              */
+  --c-surface: #1f1d1b;      /* plaque sombre — 1.16:1, BORDURE OBLIGATOIRE    */
+  --c-text: #edeae3;         /* texte principal      — 16.16:1 sur bg   (AAA)  */
+  --c-text-2: #a9a296;       /* texte secondaire     —  7.67:1 sur bg   (AAA)  */
+  --c-rule: #6b655a;         /* filets, bordures     —  3.36:1, jamais du texte */
+  --c-rule-soft: #2a2724;    /* filet décoratif      —  1.31:1, ne sépare rien  */
+  --c-paper: #f4f1ea;        /* plaque de lecture    — 17.21:1 sur bg   (AAA)  */
+  --c-paper-2: #eae5da;      /* fond de champ sur plaque claire                */
+  --c-field-border: #7b7669; /* bordure de champ     —  3.61:1 sur paper-2     */
+  --c-ink: #111110;          /* texte sur clair      — 16.75:1 sur paper (AAA) */
+
+  /* ---------- LIGNES — sur fond noir (jeu par défaut) ----------
+     Ratio 1 = la couleur en texte sur --c-bg
+     Ratio 2 = --c-ink posé sur un aplat de cette couleur          */
+  --line-1: #3ecf6e;  /* Studio       —  9.57:1 ·  9.32:1 */
+  --line-2: #5b9dff;  /* Services     —  7.13:1 ·  6.94:1 */
+  --line-3: #f6c700;  /* Réalisations — 12.10:1 · 11.78:1 */
+  --line-4: #ff7acf;  /* Atelier      —  8.26:1 ·  8.04:1 */
+  --line-5: #ff6b5e;  /* Contact      —  6.95:1 ·  6.76:1 */
+
+  /* Un aplat coloré ne porte JAMAIS de texte clair : toujours l'encre. */
+  --on-line: var(--c-ink);
+
+  /* Repli hors rubrique (accueil) : la « couleur de ligne » est le texte.
+     Déclaré ici, avant .line-N, pour que la classe l'emporte toujours. */
+  --line: var(--c-text);
+  --line-ink: var(--c-ink);
+
+  /* ---------- LIGNES — jeu profond, pour toute surface claire ---------- */
+  --line-1-ink: #07793a; /* 4.89:1 sur paper */
+  --line-2-ink: #0b3ea8; /* 8.21:1 sur paper */
+  --line-3-ink: #f6c700; /* 1.42:1 → jamais en texte, contour 2px obligatoire */
+  --line-4-ink: #b0248c; /* 5.35:1 sur paper */
+  --line-5-ink: #ce2018; /* 4.84:1 sur paper */
+
+  /* ---------- ÉTATS ---------- */
+  --c-success: var(--line-1);
+  --c-error: var(--line-5);
+  --c-info: var(--line-2);
+  --c-focus: var(--c-text);
+
+  /* ---------- TYPOGRAPHIE ---------- */
+  --font-sans: "Archivo", "Helvetica Neue", Helvetica, Arial, sans-serif;
+
+  --fs-display: clamp(2.75rem, 1.3rem + 6.2vw, 6.5rem);      /* 44 → 104 */
+  --fs-h1: clamp(2.25rem, 1.55rem + 3vw, 4.5rem);            /* 36 → 72  */
+  --fs-h2: clamp(1.75rem, 1.32rem + 1.85vw, 3rem);           /* 28 → 48  */
+  --fs-h3: clamp(1.375rem, 1.2rem + 0.75vw, 2rem);           /* 22 → 32  */
+  --fs-plate: clamp(1.125rem, 1.02rem + 0.45vw, 1.5rem);     /* 18 → 24  */
+  --fs-lead: clamp(1.125rem, 1.06rem + 0.28vw, 1.375rem);    /* 18 → 22  */
+  --fs-body: clamp(1.0625rem, 1.03rem + 0.16vw, 1.125rem);   /* 17 → 18  */
+  --fs-small: 0.9375rem;                                     /* 15 fixe  */
+  --fs-label: 0.8125rem;                                     /* 13 fixe  */
+
+  --fw-regular: 400; /* plancher absolu en clair-sur-sombre */
+  --fw-medium: 500;
+  --fw-semibold: 600;
+  --fw-bold: 700;
+
+  --lh-display: 0.92;
+  --lh-title: 1.02;
+  --lh-plate: 1.1;
+  --lh-lead: 1.55;
+  --lh-body: 1.65; /* +0.05 vs fond clair — compensation sombre */
+
+  --ls-display: -0.035em;
+  --ls-h1: -0.03em;
+  --ls-h2: -0.025em;
+  --ls-h3: -0.02em;
+  --ls-body: 0.005em; /* léger positif — compense l'irradiation */
+  --ls-label: 0.16em;
+
+  --max-width: 75rem; /* 1200px — conteneur                       */
+  --max-text: 60ch;   /* longueur de ligne — plus court sur sombre */
+
+  /* ---------- ESPACEMENT (échelle 4/8) ---------- */
+  --sp-1: 4px;
+  --sp-2: 8px;
+  --sp-3: 12px;
+  --sp-4: 16px;
+  --sp-5: 24px;
+  --sp-6: 32px;
+  --sp-7: 48px;
+  --sp-8: 64px;
+  --sp-9: 96px;
+  --sp-10: 128px;
+  --sp-11: 160px;
+
+  --gutter: 16px;
+  --section-y: clamp(72px, 10vw, 144px);
+
+  /* ---------- SIGNALÉTIQUE ---------- */
+  --dot-xs: 20px;
+  --dot: 32px;
+  --dot-tap: 44px; /* cible tactile minimale */
+  --dot-hero: 64px;
+  --station: 12px; /* point de station posé sur un trait */
+
+  --rule-thin: 4px;
+  --rule-thin-r: 2px;
+  --rule-mid: 8px;
+  --rule-mid-r: 4px;
+  --rule-bold: 14px;
+  --rule-bold-r: 7px;
+
+  --radius-plate: 16px;
+  --radius-field: 8px;
+  --radius-pill: 999px;
+  --radius-sharp: 0; /* images, cellules de grille */
+
+  --border-structure: 2px; /* jamais 1px : invisible sur noir */
+  --border-field: 1.5px;
+
+  /* ---------- MOUVEMENT ---------- */
+  --dur-fast: 120ms;
+  --dur-base: 200ms;
+  --dur-slow: 320ms;
+  --dur-line: 480ms;
+
+  --ease-out: cubic-bezier(0.2, 0.8, 0.2, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --ease-line: linear;
+
+  /* ---------- Z-INDEX ---------- */
+  --z-nav: 100;
+  --z-menu: 200;
+}
+
+@media (min-width: 48rem) {
+  :root {
+    --gutter: 32px;
+    --radius-plate: 20px;
+  }
+}
+
+@media (min-width: 64rem) {
+  :root {
+    --gutter: 48px;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --c-text: #ffffff;
+    --c-text-2: #d6d0c4;
+    --c-rule: #8a8478;
+  }
+}
+
+/* ------------------------------------------------------------
+   Rubrique courante — posée sur <body class="line-2">.
+   Le reste du CSS ne lit que --line / --line-ink : une seule
+   règle par page suffit à basculer toute sa couleur.
+   ------------------------------------------------------------ */
+.line-1 { --line: var(--line-1); --line-ink: var(--line-1-ink); }
+.line-2 { --line: var(--line-2); --line-ink: var(--line-2-ink); }
+.line-3 { --line: var(--line-3); --line-ink: var(--line-3-ink); }
+.line-4 { --line: var(--line-4); --line-ink: var(--line-4-ink); }
+.line-5 { --line: var(--line-5); --line-ink: var(--line-5-ink); }

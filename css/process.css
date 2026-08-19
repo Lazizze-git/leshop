@@ -1,0 +1,78 @@
+/* ============================================================
+   PROCESSUS — les cinq arrêts du trajet, sur plaque de lecture.
+   Point de station + filet de séparation : le même vocabulaire
+   que la ligne des métiers, à une autre échelle (§10.3).
+   ============================================================ */
+
+.stops {
+  padding: var(--sp-6);
+}
+
+.stops__list {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+}
+
+/* Voir services.css : un item de liste qui porte une mise en page n'est pas
+   un paragraphe, il ne suit pas le plafond de 60ch. */
+.stops__list .stops__item {
+  max-width: none;
+}
+
+.stops__item {
+  display: grid;
+  grid-template-columns: var(--station) minmax(0, 1fr);
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-2);
+}
+
+/* Filet de séparation d'items — .rule--thin (§5.3). */
+.stops__item::before {
+  content: "";
+  grid-column: 1 / -1;
+  height: var(--rule-thin);
+  margin-bottom: var(--sp-3);
+  border-radius: var(--rule-thin-r);
+  background: var(--plate-line);
+}
+
+.stops__point {
+  grid-column: 1;
+  margin-top: 0.42em;
+}
+
+.stops__index {
+  grid-column: 2;
+  color: var(--plate-line);
+}
+
+.stops__title,
+.stops__text {
+  grid-column: 2;
+}
+
+@media (min-width: 48rem) {
+  .stops {
+    padding: var(--sp-8);
+  }
+
+  .stops__list {
+    gap: var(--sp-6);
+  }
+
+  .stops__item {
+    grid-template-columns: var(--station) minmax(0, 14rem) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+  }
+
+  .stops__index,
+  .stops__title {
+    grid-column: 2;
+  }
+
+  .stops__text {
+    grid-column: 3;
+    grid-row: 2 / span 2;
+  }
+}

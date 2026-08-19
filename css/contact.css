@@ -1,0 +1,69 @@
+/* ============================================================
+   PAGE 5 — CONTACT (ligne rouge)
+   Le formulaire est intégralement posé sur la plaque de lecture.
+   Aucun champ de saisie sur fond noir : la saisie en
+   clair-sur-sombre augmente les erreurs de frappe (§9.2.8).
+   ============================================================ */
+
+.contact__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+@media (min-width: 64rem) {
+  .contact__grid {
+    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    align-items: start;
+    gap: var(--sp-6);
+  }
+}
+
+/* Coordonnées : plaque sombre bordée — le contraste sombre/clair
+   distingue « information » et « action » (§10.6). */
+.contact__aside {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
+
+/* Dans la colonne étroite de l'aside, un paragraphe long dépasse vite
+   six lignes : ces plaques sombres ne portent que des blocs courts. */
+.contact__aside .plate {
+  display: grid;
+  gap: var(--sp-4);
+}
+
+/* ---------- FORMULAIRE ---------- */
+
+.brief-form {
+  display: grid;
+  gap: var(--sp-6);
+  padding: var(--sp-6);
+}
+
+/* La grille du formulaire porte déjà l'écart : l'en-tête n'en rajoute pas. */
+.brief-form .head {
+  margin-bottom: 0;
+}
+
+.brief-form__group > * + * {
+  margin-top: var(--sp-4);
+}
+
+.brief-form__legend {
+  width: 100%;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  /* Sur l'aplat plein, l'encre atténuée à 78 % : en dessous, le rouge et
+     le bleu passent sous 4,5:1. */
+  color: var(--c-ink);
+  opacity: 0.78;
+}
+
+.brief-form__fields {
+  display: grid;
+  gap: var(--sp-4);
+}
+

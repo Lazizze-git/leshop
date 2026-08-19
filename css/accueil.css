@@ -1,0 +1,123 @@
+/* ============================================================
+   HUB D'ACCUEIL — le plan du réseau
+   Référence : DIRECTION-ARTISTIQUE.md §6.3, §10.1
+   Grille de cellules jointives (modèle Bloomberg). Seul écran
+   du site où les cinq lignes coexistent.
+   ============================================================ */
+
+.hub {
+  padding-inline: var(--gutter);
+  padding-bottom: var(--sp-5);
+}
+
+/* Filets obtenus par le fond de grille visible dans les gouttières de
+   2px : aucun risque de double bordure entre cellules. */
+.hub__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: var(--border-structure);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  background: var(--c-rule);
+  border: var(--border-structure) solid var(--c-rule);
+}
+
+/* ---------- CELLULE ---------- */
+
+/* Une cellule ne contient plus qu'un bloc de texte, poussé en bas de case
+   par `margin-top: auto` — le procédé Bloomberg (§6.3). */
+.cell {
+  display: flex;
+  flex-direction: column;
+  min-height: 140px;
+  padding: var(--sp-4);
+  background: var(--c-bg);
+  color: var(--c-text);
+  transition: background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.cell__body {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-1);
+  margin-top: auto;
+}
+
+.cell__label {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-2);
+  transition: color var(--dur-base) var(--ease-out);
+}
+
+/* Le mot remplit sa case via l'axe de chasse d'Archivo (§6.3). */
+.cell__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
+  line-height: 1.02;
+  letter-spacing: var(--ls-h3);
+  text-transform: uppercase;
+  font-stretch: 88%;
+  max-width: 16ch;
+  hyphens: auto;
+  hyphenate-limit-chars: 12 6 4;
+  overflow-wrap: break-word;
+}
+
+.cell__foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+/* ---------- VARIANTES DE VALEUR ---------- */
+
+/* Cellule de rubrique : aplat coloré, texte encre, toujours (§3.2). */
+.cell--line {
+  background: var(--cell-line);
+  color: var(--c-ink);
+}
+
+.cell--line .cell__label {
+  color: var(--c-ink);
+  /* 78 % est le plancher : à 68 %, le libellé tombait à 3,98:1 sur le
+     rouge et le bleu, sous le seuil AA. */
+  opacity: 0.78;
+}
+
+.cell--1 { --cell-line: var(--line-1); }
+.cell--2 { --cell-line: var(--line-2); }
+.cell--3 { --cell-line: var(--line-3); }
+.cell--4 { --cell-line: var(--line-4); }
+.cell--5 { --cell-line: var(--line-5); }
+
+/* Procédé Bloomberg : la photo occupe une case, coins vifs, sans
+   texte dessus (§6.3, §7). */
+/* Specificité montée d'un cran : la règle .cell du media ≥768, déclarée
+   plus bas, reposerait sinon un padding autour de l'image. */
+.cell.cell--image {
+  position: relative;
+  padding: 0;
+  overflow: hidden;
+}
+
+/* Hors flux : sinon la photo impose sa hauteur intrinsèque à la rangée
+   entière et les cellules voisines se vident. C'est la mise en page qui
+   décide de la place, jamais le fichier. */
+.cell--image img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Focus : anneau posé à l'intérieur (les cellules sont jointives), en encre
+   sur un aplat de ligne — clair sur jaune, il tombe à 1,4:1 (§9.2.7). */
+a.cell:focus-visible { outline-offset: -6px; }
+a.cell--line:focus-visible { outline-color: var(--c-ink); }
+

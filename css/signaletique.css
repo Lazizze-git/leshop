@@ -1,0 +1,151 @@
+/* ============================================================
+   SIGNALÉTIQUE — les 4 composants du système
+   Référence : DIRECTION-ARTISTIQUE.md §5
+   Pastille · Plaque · Trait · Flèche. Rien d'autre n'est
+   autorisé comme élément décoratif.
+   ============================================================ */
+
+/* ------------------------------------------------------------
+   5.1 PASTILLE DE LIGNE — .dot
+   Disque plein, sans chiffre. Unité atomique du système.
+
+   La DA §5.1 prévoyait un chiffre de 1 à 5 dans chaque pastille.
+   Il est retiré : la même pastille devait s'inverser selon son fond
+   (disque coloré sur le noir, disque d'encre sur un aplat de couleur),
+   et le chiffre changeait de valeur avec elle — le composant se lisait
+   alors comme deux objets différents sur une même page. Sans chiffre,
+   il ne reste qu'une constante : un disque, à la couleur de sa ligne.
+
+   Accessibilité : la couleur ne porte jamais seule l'information
+   (§9.2.5). Chaque pastille est accompagnée de son libellé texte —
+   nav, légende, en-tête de page, cellule du hub, légende de photo —
+   et toutes sont `aria-hidden`, donc purement décoratives.
+   ------------------------------------------------------------ */
+
+.dot {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: var(--dot);
+  height: var(--dot);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: var(--line);
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+.dot--xs {
+  width: var(--dot-xs);
+  height: var(--dot-xs);
+}
+
+/* Toute pastille cliquable — cible tactile minimale (§9.2.6). */
+.dot--tap {
+  width: var(--dot-tap);
+  height: var(--dot-tap);
+}
+
+.dot--hero {
+  width: var(--dot-hero);
+  height: var(--dot-hero);
+}
+
+/* Seule pastille à porter encore un glyphe : la marque ® du logo. */
+.dot--neutral {
+  background: var(--c-text);
+  color: var(--c-ink);
+  font-size: 11px;
+  font-weight: var(--fw-bold);
+  line-height: 1;
+}
+
+/* Pastilles explicites par rubrique — indispensables partout où les cinq
+   lignes coexistent quelle que soit la page courante : nav, footer, hub,
+   liens de renvoi vers une autre rubrique. */
+.dot--1 { background: var(--line-1); }
+.dot--2 { background: var(--line-2); }
+.dot--3 { background: var(--line-3); }
+.dot--4 { background: var(--line-4); }
+.dot--5 { background: var(--line-5); }
+
+/* Le panneau de verre étant sombre, la pastille y garde sa couleur de
+   ligne — aucune bascule, aucun contour de rattrapage pour le jaune :
+   sur verre teinté il tient 7,45:1, contre 1,42:1 sur la plaque crème
+   qu'il remplace. Le cas particulier de la ligne 3 disparaît. */
+
+/* Aucune pastille ne se pose sur un aplat déjà à la couleur de sa ligne :
+   elle y serait soit invisible (disque coloré), soit un disque noir sans
+   fonction (la case porte déjà la couleur de la rubrique). Le cas ne se
+   présente donc plus — voir §5.1. */
+
+a:hover > .dot,
+button:hover > .dot {
+  transform: scale(1.06);
+}
+
+/* ------------------------------------------------------------
+   5.2 PLAQUE — .plate
+   Remplace toutes les cartes du site. Trois variantes, trois
+   usages stricts.
+   ------------------------------------------------------------ */
+
+.plate {
+  background: var(--c-surface);
+  color: var(--c-text);
+  /* La bordure n'est pas décorative : sans elle la plaque sombre
+     est à 1,16:1 du fond, donc invisible (§3.5.9). */
+  border: var(--border-structure) solid var(--c-rule);
+  border-radius: var(--radius-plate);
+  padding: var(--sp-5);
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+@media (min-width: 48rem) {
+  .plate {
+    padding: var(--sp-6);
+  }
+}
+
+a.plate:hover,
+.plate--link:hover {
+  border-color: var(--line);
+}
+
+/* LA plaque de lecture, et le bloc CTA : même matière. Aplat plein à la
+   couleur de la rubrique, texte encre.
+
+   L'encre tient de 6,76:1 (rouge) à 11,78:1 (jaune) selon la ligne — AAA
+   sur les cinq. C'est le seul jeu qui remet la lecture longue en
+   sombre-sur-clair, la disposition la moins fatigante (§9.1.1). */
+.plate--solid,
+.plate--line {
+  background: var(--line);
+  color: var(--on-line);
+  border: none;
+  /* Texte sombre sur clair : on annule l'affinage, qui l'amaigrirait. */
+  -webkit-font-smoothing: auto;
+  -moz-osx-font-smoothing: auto;
+}
+
+/* Textes secondaires : encre atténuée. 78 % est le plancher — en dessous,
+   le rouge et le bleu passent sous 4,5:1. */
+.plate--solid .t-label,
+.plate--line .t-label,
+.plate--solid .t-small {
+  color: var(--c-ink);
+  opacity: 0.78;
+}
+
+/* La pastille s'inverse : un disque coloré sur son propre aplat serait
+   invisible — même règle que les cellules du hub. */
+.plate--solid .dot,
+.plate--line .dot {
+  background: var(--c-ink);
+}
+
+a.plate--solid:hover {
+  background: var(--c-text);
+}
+
+/* Une plaque ne contient jamais une autre plaque (§5.2). */
+

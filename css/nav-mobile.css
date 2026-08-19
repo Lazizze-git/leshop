@@ -1,0 +1,146 @@
+/* ============================================================
+   NAVIGATION (2/3) — panneau mobile
+   Référence : DIRECTION-ARTISTIQUE.md §10.7
+
+   Le menu est un fragment de plan : les quatre rubriques sont des
+   stations enfilées sur une même ligne verticale, exactement comme
+   les trois métiers de la page Services (§10.3). C'est ce qui
+   remplit le panneau au lieu de le laisser à moitié vide, sans
+   ajouter le moindre ornement.
+   ============================================================ */
+
+@media (max-width: 47.999rem) {
+  .nav__links {
+    position: fixed;
+    inset: 56px 0 0 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    display: flex;
+    flex-direction: column;
+    padding: var(--sp-6) var(--gutter) var(--sp-8);
+    background: var(--c-bg);
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(-8px);
+    transition: opacity var(--dur-slow) var(--ease-in-out),
+      transform var(--dur-slow) var(--ease-in-out),
+      visibility 0s linear var(--dur-slow);
+  }
+
+  /* Verrou de défilement borné au mobile. Le JS referme aussi le menu au
+     passage en desktop, mais cette borne CSS rend le blocage impossible
+     même si cet événement ne se déclenche pas : sans elle, une tablette
+     pivotée menu ouvert se retrouvait avec une page non défilable. */
+  html.menu-open {
+    overflow: hidden;
+  }
+
+  .nav__links.is-open {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+    transition: opacity var(--dur-slow) var(--ease-in-out),
+      transform var(--dur-slow) var(--ease-in-out);
+  }
+
+  /* Pastilles à 32px dans le menu : à 20px elles ne portaient pas
+     un libellé de 28px, et la ligne qui les relie était trop maigre. */
+  .nav__links .dot--xs {
+    width: var(--dot);
+    height: var(--dot);
+    font-size: 16px;
+  }
+
+  /* ---------- STATIONS ---------- */
+
+  .nav__link {
+    position: relative;
+    padding-block: var(--sp-5);
+    font-size: var(--fs-h2);
+    font-weight: var(--fw-semibold);
+    line-height: var(--lh-title);
+    letter-spacing: var(--ls-h2);
+  }
+
+  /* Le tronçon de ligne, centré sur la pastille. Il passe DERRIÈRE elle
+     (la pastille est en z-index 1) et s'arrête au premier et au dernier
+     arrêt, comme un terminus. */
+  .nav__link::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--dot) / 2 - 1px);
+    top: 0;
+    bottom: 0;
+    width: 2px;
+    background: var(--c-rule);
+    z-index: 0;
+  }
+
+  .nav__link:first-of-type::before {
+    top: 50%;
+  }
+
+  /* Dernière rubrique = avant-dernier lien, le CTA fermant la liste. */
+  .nav__link:nth-last-of-type(2)::before {
+    bottom: 50%;
+  }
+
+  .nav__link--cta::before {
+    content: none;
+  }
+
+  /* Page courante : un trait de sa couleur sous le libellé — même
+     langage que le soulignement de la barre desktop. */
+  .nav__link[aria-current="page"] {
+    font-weight: var(--fw-bold);
+  }
+
+  .nav__link[aria-current="page"] > span:last-child {
+    position: relative;
+  }
+
+  .nav__link[aria-current="page"] > span:last-child::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: -6px;
+    height: var(--rule-thin);
+    border-radius: var(--rule-thin-r);
+    background: var(--nav-line, var(--c-text));
+  }
+
+  /* ---------- APPEL À L'ACTION ---------- */
+
+  .nav__link--cta {
+    margin-top: var(--sp-7);
+    padding: var(--sp-3) var(--sp-5);
+    font-size: var(--fs-plate);
+    letter-spacing: 0;
+  }
+
+  /* ---------- PIED DU PANNEAU ----------
+     Reprend la fiche du footer : le menu se termine sur une information
+     utile plutôt que sur du vide. */
+
+  .nav__foot {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2) var(--sp-5);
+    /* Poussée en bas de panneau et fermée par un filet : l'espace qui la
+       sépare du CTA devient une respiration cadrée, et non un trou. */
+    margin-top: auto;
+    padding-top: var(--sp-5);
+    border-top: var(--border-structure) solid var(--c-rule);
+  }
+
+  .nav__foot dt {
+    grid-row: 1;
+  }
+
+  .nav__foot dd {
+    grid-row: 2;
+    font-size: var(--fs-small);
+    color: var(--c-text-2);
+  }
+}

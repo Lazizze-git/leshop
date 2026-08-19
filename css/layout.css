@@ -1,0 +1,142 @@
+/* ============================================================
+   LAYOUT — conteneurs, images, focus, révélation au scroll
+   Suite de base.css : ces règles doivent rester chargées juste
+   après lui. Référence : DIRECTION-ARTISTIQUE.md §6, §8, §9
+   ============================================================ */
+
+/* ---------- LAYOUT ---------- */
+
+.wrap {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: var(--section-y);
+}
+
+/* Deux sections consécutives ne cumulent pas leur respiration : sans ça,
+   l'écart double et l'écran n'affiche plus que du noir nu (§3.6). */
+.section + .section {
+  padding-top: 0;
+}
+
+/* La barre de rubrique referme l'en-tête : ce qui suit s'en détache d'un
+   cran, pas d'une pleine section — sinon un aplat de couleur venait mordre
+   sur le trait juste au-dessus. */
+.page-head + .section {
+  padding-top: var(--sp-7);
+}
+
+/* Compense la navigation fixe (§10.7 : 56px mobile / 64px desktop). */
+.page {
+  padding-top: 56px;
+}
+
+@media (min-width: 48rem) {
+  .page {
+    padding-top: 64px;
+  }
+}
+
+/* Un label n'est pas un paragraphe : il ne suit pas le plafond de 60ch
+   hérité de base.css, sinon un intitulé de rubrique se casse en deux. */
+.t-label {
+  max-width: none;
+}
+
+/* ---------- IMAGES ---------- */
+
+/* Coins vifs sans exception, aucun liseré clair : sur fond noir un contour
+   clair autour d'une image crée un halo (§7). */
+img {
+  border-radius: var(--radius-sharp);
+}
+
+.figure {
+  display: flex;
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.figure img {
+  width: 100%;
+  height: auto;
+  object-fit: cover;
+}
+
+.figure figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+.ratio-1-1 { aspect-ratio: 1 / 1; }
+.ratio-4-5 { aspect-ratio: 4 / 5; }
+.ratio-3-2 { aspect-ratio: 3 / 2; }
+.ratio-16-9 { aspect-ratio: 16 / 9; }
+
+/* ---------- FOCUS (§9.2.7) ---------- */
+
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Sur un aplat de couleur, l'anneau passe en encre. Le panneau de verre
+   étant sombre, il garde l'anneau clair par défaut. */
+.plate--solid :focus-visible,
+.plate--line :focus-visible,
+.cell--line :focus-visible {
+  outline-color: var(--c-ink);
+}
+
+/* Lien d'évitement — premier élément focusable de chaque page. */
+.skip-link {
+  position: absolute;
+  left: var(--sp-4);
+  top: var(--sp-4);
+  z-index: calc(var(--z-menu) + 1);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-paper);
+  color: var(--c-ink);
+  border-radius: var(--radius-field);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  transform: translateY(-200%);
+}
+
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* ---------- REVEAL AU SCROLL (§8.3) ----------
+   Masqué uniquement si le JS est actif : sans JavaScript, tout reste lisible.
+   Sur les blocs seulement, jamais sur le texte à l'intérieur. */
+
+.reveal {
+  transition: opacity var(--dur-slow) var(--ease-out),
+    transform var(--dur-slow) var(--ease-out);
+}
+
+html.js .reveal {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+html.js .reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .reveal {
+    opacity: 1;
+    transform: none;
+  }
+}

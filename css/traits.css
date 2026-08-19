@@ -1,0 +1,162 @@
+/* ============================================================
+   SIGNALÉTIQUE (2/2) — trait de ligne, point de station,
+   flèche directionnelle, boutons.
+   Suite de signaletique.css : à charger juste après lui.
+   Référence : DIRECTION-ARTISTIQUE.md §5.3, §5.4
+   ============================================================ */
+
+
+/* ------------------------------------------------------------
+   5.3 TRAIT DE LIGNE — .rule
+   Séparateur du système. Règle Vignelli : rayon = épaisseur / 2.
+   Un trait est un objet vide : aucun texte ne s'y pose jamais.
+   ------------------------------------------------------------ */
+
+.rule {
+  display: block;
+  width: 100%;
+  height: var(--rule-mid);
+  border-radius: var(--rule-mid-r);
+  background: var(--line);
+  border: none;
+  transform-origin: left center;
+}
+
+.rule--thin {
+  height: var(--rule-thin);
+  border-radius: var(--rule-thin-r);
+}
+
+/* Barre de rubrique en tête de page — une seule par page. */
+.rule--bold {
+  height: var(--rule-bold);
+  border-radius: var(--rule-bold-r);
+}
+
+.rule--muted {
+  background: var(--c-rule);
+}
+
+/* Sur un aplat plein à la couleur de la rubrique, l'accent passe en encre :
+   un trait de la même couleur que son fond serait invisible. */
+.plate--solid .rule,
+.plate--line .rule,
+.plate--solid .station,
+.plate--line .station {
+  background: var(--c-ink);
+}
+
+.rule--half { width: 50%; }
+.rule--quarter { width: 25%; }
+
+/* Tracé à l'entrée en vue — la seule animation « longue » du site. */
+html.js .rule.reveal {
+  transform: scaleX(0);
+  opacity: 1;
+  transition: transform var(--dur-line) var(--ease-line);
+}
+
+html.js .rule.reveal.is-visible {
+  transform: scaleX(1);
+}
+
+/* Point de station posé sur un trait. Clair sur le noir, encre sur le
+   clair : l'inverse du poster Vignelli, la même fonction (§5.3). */
+.station {
+  display: block;
+  width: var(--station);
+  height: var(--station);
+  border-radius: 50%;
+  background: var(--c-text);
+  flex-shrink: 0;
+}
+
+/* ------------------------------------------------------------
+   5.4 FLÈCHE DIRECTIONNELLE — .arrow
+   Huit orientations, comme sur un quai. Pas de chevron fin,
+   pas de glyphe Unicode.
+   ------------------------------------------------------------ */
+
+.arrow {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+  stroke: currentColor;
+  stroke-width: 3;
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+  fill: none;
+  transition: transform var(--dur-base) var(--ease-out);
+}
+
+a:hover .arrow,
+button:hover .arrow {
+  transform: translateX(4px);
+}
+
+.arrow--45 { transform: rotate(-45deg); }
+a:hover .arrow--45 { transform: rotate(-45deg) translateX(4px); }
+
+/* ------------------------------------------------------------
+   BOUTONS
+   ------------------------------------------------------------ */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  min-height: var(--dot-tap); /* cible tactile (§9.2.6) */
+  padding: var(--sp-3) var(--sp-5);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-semibold);
+  letter-spacing: 0.02em;
+  text-align: center;
+  transition: background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out);
+}
+
+/* Aucune ombre, aucune translation au survol (§7, §8.3). */
+.btn--primary {
+  background: var(--line);
+  color: var(--on-line);
+}
+
+.btn--primary:hover {
+  background: var(--c-text);
+  color: var(--c-ink);
+}
+
+.btn--ghost {
+  border: var(--border-structure) solid var(--c-rule);
+  color: var(--c-text);
+}
+
+.btn--ghost:hover {
+  border-color: var(--line);
+  color: var(--line);
+}
+
+/* Bouton sur aplat plein : encre pleine, libellé à la couleur du fond. */
+.plate--solid .btn--primary,
+.plate--line .btn--primary {
+  background: var(--c-ink);
+  color: var(--line);
+}
+
+.plate--solid .btn--primary:hover,
+.plate--line .btn--primary:hover {
+  background: var(--c-bg);
+}
+
+.plate--solid .btn--ghost,
+.plate--line .btn--ghost {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.btn--full {
+  width: 100%;
+}

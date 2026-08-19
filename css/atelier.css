@@ -1,0 +1,156 @@
+/* ============================================================
+   PAGE 4 — ATELIER (ligne magenta)
+   Lausanne × Portugal : deux terminus d'une même ligne. C'est
+   la page la plus proche de la carte de 1972 — trait coloré sur
+   noir, labels clairs. Seul composant du site qui change
+   d'orientation entre mobile et desktop (§10.5).
+   ============================================================ */
+
+.ligne {
+  --ligne-stops: 5;
+  --stop-gap: var(--sp-6);
+  display: grid;
+  gap: var(--stop-gap);
+}
+
+/* Voir services.css : l'arrêt porte une mise en page, pas un paragraphe. */
+.ligne .ligne__stop {
+  max-width: none;
+}
+
+.ligne__stop {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot-tap) minmax(0, 1fr);
+  align-items: center;
+  column-gap: var(--sp-4);
+  min-height: var(--dot-tap);
+}
+
+.ligne__mark {
+  display: grid;
+  place-items: center;
+  width: var(--dot-tap);
+  height: var(--dot-tap);
+}
+
+/* Le trait de ligne, d'un arrêt au suivant. Vertical sur mobile. */
+.ligne__stop:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--dot-tap) - var(--rule-bold)) / 2);
+  top: calc(var(--dot-tap) / 2);
+  bottom: calc(-1 * (var(--stop-gap) + var(--dot-tap) / 2));
+  width: var(--rule-bold);
+  border-radius: var(--rule-bold-r);
+  background: var(--line);
+}
+
+.ligne__name {
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-plate);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+}
+
+.ligne__name--step {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  color: var(--c-text-2);
+}
+
+/* Bascule horizontale : les arrêts se partagent la largeur à
+   parts égales, le trait court d'un centre de terminus à
+   l'autre — soit un demi-intervalle à chaque bout. */
+@media (min-width: 64rem) {
+  .ligne {
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+
+  .ligne::before {
+    content: "";
+    position: absolute;
+    left: calc(50% / var(--ligne-stops));
+    right: calc(50% / var(--ligne-stops));
+    top: calc(var(--dot-tap) / 2 - var(--rule-bold) / 2);
+    height: var(--rule-bold);
+    border-radius: var(--rule-bold-r);
+    background: var(--line);
+  }
+
+  .ligne__stop {
+    flex: 1 1 0;
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    row-gap: var(--sp-3);
+    text-align: center;
+  }
+
+  .ligne__stop:not(:last-child)::before {
+    content: none;
+  }
+
+  .ligne__name {
+    font-size: var(--fs-body);
+  }
+}
+
+/* ---------- LES DEUX TERMINUS ----------
+   Descriptifs sur plaque de lecture (§10.5). */
+
+.terminus__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.terminus__plate {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+  padding: var(--sp-6);
+}
+
+.terminus__head {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+}
+
+/* Bande de matière : en 1:1 pleine largeur la photo faisait 1104px de haut
+   et écrasait la page. */
+.terminus__media {
+  margin-top: var(--sp-5);
+}
+
+.terminus__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .terminus__grid {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-5);
+  }
+}
+
+/* ---------- LE FONDATEUR ---------- */
+
+.fondateur {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+@media (min-width: 48rem) {
+  .fondateur {
+    padding: var(--sp-8);
+  }
+}

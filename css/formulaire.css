@@ -1,0 +1,164 @@
+/* ============================================================
+   CHAMPS DE FORMULAIRE — page 5 (2/2 de contact.css)
+   Le formulaire est posé sur la plaque pleine, à la couleur de la
+   rubrique : libellés et accents en encre. Les champs de saisie gardent
+   un fond crème neutre — sur l'aplat coloré, un champ de la même teinte
+   que son cadre ne se lirait pas comme une zone de saisie.
+   ============================================================ */
+
+.field {
+  position: relative;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.field label,
+.field__label {
+  font-size: 1rem;
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink);
+}
+
+.field > input:not([type="file"]),
+.field > textarea {
+  width: 100%;
+  min-height: var(--dot-tap);
+  padding: var(--sp-3) var(--sp-4);
+  background: var(--c-paper-2);
+  color: var(--c-ink);
+  border: var(--border-structure) solid var(--c-field-border);
+  border-radius: var(--radius-field);
+  font-size: 1rem;
+  /* Le champ est clair alors que la page est en thème sombre : sans ça,
+     les contrôles natifs qu'il abrite (icône de calendrier, remplissage
+     automatique) s'affichent en clair sur clair. Posé sur le champ et
+     non sur le panneau : les cases à cocher, elles, sont directement sur
+     le verre sombre et doivent garder le thème de la page. */
+  color-scheme: light;
+  transition: border-color var(--dur-base) var(--ease-out);
+}
+
+.field > textarea {
+  resize: vertical;
+  line-height: var(--lh-body);
+}
+
+.field > input:focus,
+.field > textarea:focus {
+  border-color: var(--line-ink);
+}
+
+/* Erreur : jamais du texte rouge seul — un trait de ligne à gauche
+   du champ, posé hors du flux pour ne rien décaler (§10.6). */
+.field--invalid::before {
+  content: "";
+  position: absolute;
+  left: calc(var(--sp-4) * -1);
+  top: 0;
+  bottom: 0;
+  width: var(--rule-thin);
+  border-radius: var(--rule-thin-r);
+  background: var(--c-ink);
+}
+
+.choices {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.choice {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  min-height: var(--dot-tap);
+  font-size: 1rem;
+  font-weight: var(--fw-regular);
+  cursor: pointer;
+}
+
+.choice input {
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  accent-color: var(--c-ink);
+}
+
+/* Fichier : l'input natif reste focusable, l'étiquette porte
+   l'apparence et reçoit l'anneau de focus. */
+.field > input[type="file"] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.field__file-label {
+  display: grid;
+  gap: var(--sp-2);
+  cursor: pointer;
+}
+
+.field__file-hint {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--dot-tap);
+  padding: var(--sp-3) var(--sp-4);
+  border: var(--border-structure) solid var(--c-ink);
+  border-radius: var(--radius-field);
+  font-size: 1rem;
+  font-weight: var(--fw-regular);
+  color: var(--c-ink);
+}
+
+.field:has(> input[type="file"]:focus-visible) .field__file-hint {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+.brief-form__error {
+  position: relative;
+  padding-left: var(--sp-4);
+  font-weight: var(--fw-semibold);
+  color: var(--c-ink);
+}
+
+.brief-form__error::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: var(--rule-thin);
+  border-radius: var(--rule-thin-r);
+  background: var(--c-ink);
+}
+
+/* Confirmation : bandeau vert (succès = ligne 1), posé sur le noir
+   donc porteur d'encre. Jamais un simple message inline (§10.6). */
+.brief-form__done[hidden] {
+  display: none;
+}
+
+.brief-form__done {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-5);
+  border-radius: var(--radius-field);
+  background: var(--c-ink);
+  color: var(--line-1);
+  font-weight: var(--fw-semibold);
+}
+
+@media (min-width: 30rem) {
+  .brief-form__fields--pair {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 48rem) {
+  .brief-form {
+    padding: var(--sp-8);
+  }
+}

@@ -1,0 +1,47 @@
+/* ============================================================
+   RÉCIT DU STUDIO — page 1
+   Le texte long vit sur la plaque de lecture, la photo touche
+   le noir directement (§5.2, §7, §10.2).
+   ============================================================ */
+
+.manifesto__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.manifesto__plate {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+  padding: var(--sp-6);
+}
+
+/* Emphase sans italique : la DA n'autorise aucune police penchée,
+   l'accent se fait donc en graisse (§4.1, §12.20). */
+.manifesto__plate em {
+  font-style: normal;
+  font-weight: var(--fw-semibold);
+}
+
+.manifesto__media {
+  align-self: start;
+}
+
+.manifesto__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .manifesto__grid {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
+    align-items: start;
+    gap: var(--sp-6);
+  }
+
+  .manifesto__plate {
+    padding: var(--sp-8);
+  }
+}

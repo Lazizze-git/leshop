@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#0E0D0C" />
+  <title>Contact &amp; Devis — Memories Studio, Lausanne</title>
+  <meta name="description" content="Racontez-nous votre projet textile : devis sur-mesure et estimation claire sous 48h par le studio Memories à Lausanne." />
+  <!-- À décommenter une fois la fonte téléchargée dans /fonts :
+  <link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin /> -->
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="line-5">
+
+  <a class="skip-link" href="#main">Aller au contenu</a>
+
+  <header class="nav">
+    <div class="nav__inner">
+      <a href="index.html" class="nav__logo" aria-label="Memories Studio — accueil">
+        <span>Memories</span>
+        <span class="dot dot--xs dot--neutral" aria-hidden="true">®</span>
+        <span class="nav__logo-tag">Studio</span>
+      </a>
+      <nav class="nav__links" id="nav-links" aria-label="Navigation principale">
+        <a href="studio.html" class="nav__link nav__link--1">
+          <span class="dot dot--xs dot--1" aria-hidden="true"></span>
+          <span>Studio</span>
+        </a>
+        <a href="services.html" class="nav__link nav__link--2">
+          <span class="dot dot--xs dot--2" aria-hidden="true"></span>
+          <span>Services</span>
+        </a>
+        <a href="realisations.html" class="nav__link nav__link--3">
+          <span class="dot dot--xs dot--3" aria-hidden="true"></span>
+          <span>Réalisations</span>
+        </a>
+        <a href="atelier.html" class="nav__link nav__link--4">
+          <span class="dot dot--xs dot--4" aria-hidden="true"></span>
+          <span>Atelier</span>
+        </a>
+        <a href="contact.html" class="nav__link nav__link--cta" aria-current="page">Lancer un projet</a>
+        <dl class="nav__foot">
+          <dt class="t-label">Atelier</dt>
+          <dd>Lausanne, Suisse</dd>
+          <dt class="t-label">Production</dt>
+          <dd>Lausanne &amp; Portugal</dd>
+        </dl>
+      </nav>
+      <button class="nav__burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
+        <span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+
+    <!-- ============ EN-TÊTE DE RUBRIQUE ============ -->
+    <header class="page-head">
+      <div class="wrap">
+        <p class="t-label">Contact &amp; devis — Memories Studio, Lausanne</p>
+        <div class="page-head__id">
+          <span class="dot dot--hero" aria-hidden="true"></span>
+          <h1 class="t-h1">Contact</h1>
+        </div>
+        <p class="t-lead">Investir dans votre&nbsp;image.</p>
+        <hr class="rule rule--bold page-head__rule reveal" />
+      </div>
+    </header>
+
+    <section class="section" aria-labelledby="brief-title">
+      <div class="wrap">
+
+        <p class="brief-form__done" id="form-success" role="status" hidden>
+          Merci&nbsp;! Votre brief est bien parti — on revient vers vous sous 48&nbsp;h.
+        </p>
+
+        <div class="contact__grid">
+
+          <form class="plate plate--solid brief-form reveal" id="brief-form" novalidate>
+            <div class="head">
+              <p class="t-label">Votre brief</p>
+              <h2 class="t-h2" id="brief-title">Racontez-nous votre&nbsp;projet.</h2>
+              <p>
+                Chaque projet étant unique — matières, techniques d'impression, broderie,
+                volume — nous travaillons exclusivement sur devis sur-mesure. Nous nous
+                adaptons aux budgets des PME tout en garantissant un standard de qualité élevé.
+              </p>
+            </div>
+
+            <fieldset class="brief-form__group">
+              <legend class="brief-form__legend">Vos coordonnées</legend>
+              <div class="brief-form__fields brief-form__fields--pair">
+                <div class="field">
+                  <label for="f-nom">Nom / Prénom *</label>
+                  <input type="text" id="f-nom" name="nom" autocomplete="name" required />
+                </div>
+                <div class="field">
+                  <label for="f-structure">Structure (entreprise, association, projet)</label>
+                  <input type="text" id="f-structure" name="structure" autocomplete="organization" />
+                </div>
+              </div>
+              <div class="brief-form__fields brief-form__fields--pair">
+                <div class="field">
+                  <label for="f-email">Adresse e-mail *</label>
+                  <input type="email" id="f-email" name="email" autocomplete="email" required />
+                </div>
+                <div class="field">
+                  <label for="f-tel">Téléphone</label>
+                  <input type="tel" id="f-tel" name="tel" autocomplete="tel" />
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="brief-form__group">
+              <legend class="brief-form__legend">Votre projet</legend>
+              <div class="brief-form__fields">
+                <div class="field">
+                  <span class="field__label" id="f-service-label">Type de service souhaité *</span>
+                  <div class="choices" role="group" aria-labelledby="f-service-label">
+                    <label class="choice"><input type="checkbox" name="service" value="production" /><span>Production uniquement</span></label>
+                    <label class="choice"><input type="checkbox" name="service" value="design-production" /><span>Design + Production</span></label>
+                    <label class="choice"><input type="checkbox" name="service" value="full-pack" /><span>Full Pack (Design, Prod, Photo/Vidéo)</span></label>
+                  </div>
+                </div>
+              </div>
+              <div class="brief-form__fields brief-form__fields--pair">
+                <div class="field">
+                  <label for="f-volume">Volume estimé (nombre de pièces)</label>
+                  <input type="text" id="f-volume" name="volume" inputmode="numeric" placeholder="ex. 150" />
+                </div>
+                <div class="field">
+                  <label for="f-date">Date de livraison souhaitée</label>
+                  <input type="date" id="f-date" name="date" />
+                </div>
+              </div>
+              <div class="brief-form__fields">
+                <div class="field">
+                  <label for="f-description">Description du projet *</label>
+                  <textarea id="f-description" name="description" rows="5" placeholder="Racontez-nous votre histoire, vos envies, vos objectifs…" required></textarea>
+                </div>
+              </div>
+            </fieldset>
+
+            <fieldset class="brief-form__group">
+              <legend class="brief-form__legend">Vos éléments actuels</legend>
+              <div class="brief-form__fields">
+                <div class="field">
+                  <label for="f-fichier" class="field__file-label">
+                    Charte graphique ou logo (vectoriel / PDF)
+                    <span class="field__file-hint" id="f-fichier-hint">Importer un fichier</span>
+                  </label>
+                  <input type="file" id="f-fichier" name="fichier" accept=".pdf,.ai,.eps,.svg,.png,.jpg" />
+                </div>
+              </div>
+            </fieldset>
+
+            <p class="brief-form__error" id="form-error" role="alert" hidden></p>
+            <button type="submit" class="btn btn--primary btn--full">Envoyer mon brief</button>
+          </form>
+
+          <aside class="contact__aside">
+            <div class="plate reveal">
+              <p class="t-label">Le réseau</p>
+              <h2 class="t-h3">Où nous&nbsp;trouver</h2>
+              <dl class="specs">
+                <div class="specs__row">
+                  <dt>Atelier</dt>
+                  <dd>Lausanne, Suisse</dd>
+                </div>
+                <div class="specs__row">
+                  <dt>Production</dt>
+                  <dd>Lausanne &amp; Portugal</dd>
+                </div>
+                <div class="specs__row">
+                  <dt>Réponse</dt>
+                  <dd>Estimation claire sous 48&nbsp;h</dd>
+                </div>
+              </dl>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <div class="footer__inner">
+      <p class="footer__logo">
+        <span>Memories</span>
+        <span class="dot dot--xs dot--neutral" aria-hidden="true">®</span>
+        <span class="footer__tag">Studio</span>
+      </p>
+      <nav class="footer__legend" aria-label="Les cinq lignes du réseau">
+        <a href="studio.html" class="footer__line"><span class="dot dot--xs dot--1" aria-hidden="true"></span>Studio</a>
+        <a href="services.html" class="footer__line"><span class="dot dot--xs dot--2" aria-hidden="true"></span>Services</a>
+        <a href="realisations.html" class="footer__line"><span class="dot dot--xs dot--3" aria-hidden="true"></span>Réalisations</a>
+        <a href="atelier.html" class="footer__line"><span class="dot dot--xs dot--4" aria-hidden="true"></span>Atelier</a>
+        <a href="contact.html" class="footer__line"><span class="dot dot--xs dot--5" aria-hidden="true"></span>Contact</a>
+      </nav>
+      <p class="footer__meta t-small">Atelier — Lausanne, Suisse · Production — Lausanne &amp; Portugal</p>
+      <p class="footer__copy t-small">© 2026 Memories Store. Tous droits réservés.</p>
+    </div>
+  </footer>
+
+  <script type="module" src="js/main.js"></script>
+</body>
+</html>

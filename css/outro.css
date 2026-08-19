@@ -1,0 +1,48 @@
+/* ============================================================
+   OUTRO MANIFESTO — le point d'arrivée de l'accueil.
+   Unique grande surface claire de la page (§10.1).
+   ============================================================ */
+
+.outro {
+  padding: var(--sp-7) var(--gutter) var(--sp-9);
+}
+
+.outro__plate {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: start;
+  gap: var(--sp-4) var(--sp-5);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding: var(--sp-6);
+}
+
+/* Filet de tête à gauche, signature à droite, titre en dessous. */
+.outro__rule {
+  grid-column: 1;
+  grid-row: 1;
+  align-self: center;
+}
+
+.outro__title {
+  grid-column: 1 / -1;
+  grid-row: 2;
+}
+
+/* Signature de fin. Elle reste sous le titre en poids visuel :
+   un chiffre ne pèse jamais plus lourd que le titre qu'il suit. */
+.outro__mark {
+  grid-column: 2;
+  grid-row: 1;
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-bold);
+  line-height: var(--lh-plate);
+  letter-spacing: -0.02em;
+}
+
+@media (min-width: 48rem) {
+  .outro__plate {
+    padding: var(--sp-8);
+    gap: var(--sp-6) var(--sp-7);
+  }
+}

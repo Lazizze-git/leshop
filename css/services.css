@@ -1,0 +1,137 @@
+/* ============================================================
+   PAGE 2 — SERVICES (ligne bleue)
+   Les trois métiers sont trois stations d'une même ligne : le
+   trait bleu vit sur le noir, les descriptifs vivent sur le
+   clair. La métaphore et la lecture ne se marchent pas dessus.
+   Référence : DIRECTION-ARTISTIQUE.md §10.3
+   ============================================================ */
+
+.metiers__list {
+  --metier-gap: var(--sp-6);
+  display: grid;
+  gap: var(--metier-gap);
+}
+
+/* Le plafond de 60ch de base.css vise le texte, pas les listes qui portent
+   une mise en page : ici, l'item est la ligne entière. */
+.metiers__list .metier {
+  max-width: none;
+}
+
+.metier {
+  position: relative;
+  display: grid;
+  grid-template-columns: var(--dot-tap) minmax(0, 1fr);
+  gap: var(--sp-4);
+}
+
+/* Le trait de ligne, d'une station à la suivante. Il court dans
+   la gouttière de gauche, jamais sous une plaque : aucun texte ne
+   se pose sur un trait (§5.3). */
+.metier:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  left: calc((var(--dot-tap) - var(--rule-mid)) / 2);
+  top: calc(var(--dot-tap) / 2);
+  bottom: calc(-1 * (var(--metier-gap) + var(--dot-tap) / 2));
+  width: var(--rule-mid);
+  border-radius: var(--rule-mid-r);
+  background: var(--line);
+}
+
+/* La pastille passe au-dessus du trait qu'elle interrompt. */
+.metier > .dot {
+  position: relative;
+  align-self: start;
+}
+
+.metier__plate {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-5);
+}
+
+.metier__head,
+.metier__body {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+@media (min-width: 48rem) {
+  .metiers__list {
+    --metier-gap: var(--sp-7);
+  }
+
+  .metier {
+    gap: var(--sp-5);
+  }
+
+  .metier__plate {
+    padding: var(--sp-6);
+  }
+}
+
+@media (min-width: 64rem) {
+  .metier__plate {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: var(--sp-6);
+    align-items: start;
+  }
+}
+
+/* ---------- APPROCHE ----------
+   Une idée par bande : titre et texte court sur le noir, photo
+   à coins vifs en vis-à-vis (§6.3, §7). */
+
+.approche__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.approche__content {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: center;
+}
+
+.approche__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+}
+
+@media (min-width: 48rem) {
+  .approche__grid {
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: var(--sp-7);
+  }
+}
+
+/* ---------- TÉMOIGNAGE ----------
+   Bloc court : la plaque sombre suffit, avec sa bordure
+   obligatoire (§3.5.9). */
+
+.temoignage {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 44rem;
+}
+
+.temoignage blockquote {
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-plate);
+  letter-spacing: var(--ls-h3);
+  max-width: var(--max-text);
+}
+
+.temoignage figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}

@@ -1,0 +1,73 @@
+/* ============================================================
+   PIED DE PAGE — la légende du réseau, rappelée en bas de
+   chaque page. Référence : DIRECTION-ARTISTIQUE.md §10.7
+   ============================================================ */
+
+.footer {
+  padding-block: var(--sp-7);
+  background: var(--c-bg);
+  border-top: var(--border-structure) solid var(--c-rule);
+}
+
+.footer__inner {
+  display: grid;
+  gap: var(--sp-5);
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.footer__logo {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: 1.0625rem;
+  font-weight: var(--fw-bold);
+  letter-spacing: -0.02em;
+}
+
+.footer__tag {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+
+/* Les cinq lignes. Écart minimal de 8px entre deux cibles (§9.2.6). */
+.footer__legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-5);
+}
+
+.footer__line {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: var(--dot-tap);
+  font-size: var(--fs-small);
+  color: var(--c-text);
+}
+
+.footer__line:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+}
+
+@media (min-width: 48rem) {
+  .footer__inner {
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: var(--sp-6);
+  }
+
+  .footer__legend {
+    justify-content: flex-end;
+  }
+
+  .footer__copy {
+    text-align: right;
+  }
+}

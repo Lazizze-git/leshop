@@ -1,0 +1,82 @@
+/* ============================================================
+   PAGE 1 — STUDIO (ligne verte)
+   Convictions posées sur le noir : chaque bloc reste sous les
+   six lignes, la plaque de lecture n'est pas nécessaire (§5.2).
+   ============================================================ */
+
+.convictions__grid {
+  display: grid;
+  gap: var(--sp-6);
+}
+
+/* Trois segments de la même ligne, un par conviction. */
+.conviction {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+.conviction::before {
+  content: "";
+  width: 100%;
+  height: var(--rule-thin);
+  margin-bottom: var(--sp-2);
+  border-radius: var(--rule-thin-r);
+  background: var(--line);
+}
+
+@media (min-width: 48rem) {
+  .convictions__grid {
+    grid-template-columns: repeat(3, 1fr);
+    gap: var(--sp-5);
+  }
+}
+
+/* ---------- NÉ AU CŒUR DE MEMORIES STORE ----------
+   La respiration entre deux zones de lecture : bande noire,
+   titre plein, photo à coins vifs (§10.2). */
+
+.racines__grid {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.racines__media img {
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+}
+
+.racines__content {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+.racines__meta {
+  display: grid;
+  gap: var(--sp-5);
+  margin-top: var(--sp-5);
+}
+
+.racines__meta > div {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+@media (min-width: 30rem) {
+  .racines__meta {
+    grid-template-columns: repeat(2, 1fr);
+    gap: var(--sp-6);
+  }
+}
+
+@media (min-width: 48rem) {
+  .racines__grid {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: var(--sp-7);
+  }
+}

@@ -1,0 +1,180 @@
+/* ============================================================
+   PAGES INTÉRIEURES — le socle partagé
+   En-tête de rubrique · en-tête de section · liste de repères ·
+   fiche de détails · appel à l'action · garde de la ligne 3.
+   Référence : DIRECTION-ARTISTIQUE.md §10.2 → §10.6
+   ============================================================ */
+
+/* ---------- EN-TÊTE DE PAGE ----------
+   Pastille + h1 + chapô + barre de ligne, une seule par page (§5.3). */
+
+.page-head {
+  padding-block: var(--sp-7);
+}
+
+.page-head__id {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  margin-top: var(--sp-4);
+}
+
+/* Sous 360px, la pastille de 64px et sa gouttière ne laissent que 208px au
+   titre : « Réalisations », mot insécable de 248px, débordait de l'écran.
+   On empile plutôt que de rapetisser la pastille ou le titre. */
+@media (max-width: 22.5rem) {
+  .page-head__id {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--sp-3);
+  }
+}
+
+.page-head .t-lead {
+  margin-top: var(--sp-4);
+}
+
+.page-head__rule {
+  margin-top: var(--sp-6);
+}
+
+@media (min-width: 48rem) {
+  .page-head {
+    padding-block: var(--sp-8) var(--sp-7);
+  }
+
+  .page-head__id {
+    gap: var(--sp-5);
+  }
+}
+
+/* ---------- EN-TÊTE DE SECTION ---------- */
+.head {
+  display: grid;
+  gap: var(--sp-3);
+  margin-bottom: var(--sp-6);
+}
+
+/* ---------- LISTE DE REPÈRES — .marks ----------
+   Remplace les puces « + » et les pilules de la v1 (§11). Le point
+   reprend le point de station du système. */
+
+.marks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3) var(--sp-5);
+}
+
+.marks--stack {
+  flex-direction: column;
+  gap: var(--sp-3);
+}
+
+.marks li {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-3);
+}
+
+.marks li::before {
+  content: "";
+  flex-shrink: 0;
+  width: var(--station);
+  height: var(--station);
+  margin-top: 0.5em;
+  border-radius: 50%;
+  background: var(--line);
+}
+
+.plate--solid .marks li::before {
+  background: var(--plate-line);
+}
+
+/* ---------- FICHE DE DÉTAILS — .specs ----------
+   Chaque entrée s'ouvre sur un quart de trait : fraction franche,
+   jamais une longueur arbitraire (§5.3). */
+
+.specs {
+  display: grid;
+  gap: var(--sp-5);
+}
+
+.specs__row {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.specs__row::before {
+  content: "";
+  width: 25%;
+  height: var(--rule-thin);
+  margin-bottom: var(--sp-2);
+  border-radius: var(--rule-thin-r);
+  background: var(--line);
+}
+
+.specs dt {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+
+.specs dd {
+  max-width: var(--max-text);
+}
+
+/* ---------- APPEL À L'ACTION — seule .plate--line de la page ---------- */
+
+.cta__plate {
+  display: grid;
+  gap: var(--sp-4);
+  padding: var(--sp-6);
+}
+
+.cta__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-3);
+  margin-top: var(--sp-2);
+}
+
+@media (min-width: 48rem) {
+  .cta__plate {
+    padding: var(--sp-8);
+  }
+}
+
+/* Sur un aplat de ligne, les boutons passent en encre : un bouton
+   de la couleur de son propre fond serait invisible (§3.5.2). */
+.plate--line .btn--primary {
+  background: var(--c-ink);
+  color: var(--c-paper);
+}
+
+.plate--line .btn--primary:hover {
+  background: var(--c-paper);
+  color: var(--c-ink);
+}
+
+.plate--line .btn--ghost {
+  border-color: var(--c-ink);
+  color: var(--c-ink);
+}
+
+.plate--line .btn--ghost:hover {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--c-paper);
+}
+
+/* ---------- ACCENT DE PLAQUE ----------
+   La plaque étant un aplat plein à la couleur de la rubrique, tout accent
+   qu'on y pose est de l'encre — y compris pour la ligne 3, qui n'a plus
+   besoin d'aucune garde particulière. */
+
+.plate--solid {
+  --plate-line: var(--c-ink);
+}

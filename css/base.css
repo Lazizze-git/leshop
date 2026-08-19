@@ -1,0 +1,125 @@
+/* ============================================================
+   BASE — éléments HTML et utilitaires de mise en page
+   Référence : DIRECTION-ARTISTIQUE.md §4, §6, §9
+   ============================================================ */
+
+body {
+  background: var(--c-bg);
+  color: var(--c-text);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-regular);
+  line-height: var(--lh-body);
+  letter-spacing: var(--ls-body);
+  font-variant-numeric: tabular-nums;
+
+  /* Affine le texte clair sur sombre : sans ça, Archivo paraît grasse
+     et bave sur les écrans macOS/iOS. */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ---------- TITRES ---------- */
+
+h1,
+h2,
+h3 {
+  font-weight: var(--fw-bold);
+  text-wrap: balance;
+}
+
+.t-display {
+  font-size: var(--fs-display);
+  line-height: var(--lh-display);
+  letter-spacing: var(--ls-display);
+  text-transform: uppercase;
+}
+
+.t-h1 {
+  font-size: var(--fs-h1);
+  line-height: 0.95;
+  letter-spacing: var(--ls-h1);
+  text-transform: uppercase;
+}
+
+.t-h2 {
+  font-size: var(--fs-h2);
+  line-height: var(--lh-title);
+  letter-spacing: var(--ls-h2);
+}
+
+.t-h3 {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: var(--ls-h3);
+}
+
+/* Label micro en capitales — le « Special Issue » de la réf. 7.
+   Seule taille sous 15px autorisée : 13px, 600, très espacé, ≤ 6 mots. */
+.t-label {
+  display: block;
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: 1.2;
+  letter-spacing: var(--ls-label);
+  text-transform: uppercase;
+  color: var(--c-text-2);
+}
+
+.t-label--line {
+  color: var(--line);
+}
+
+.t-lead {
+  font-size: var(--fs-lead);
+  font-weight: var(--fw-medium);
+  line-height: var(--lh-lead);
+  max-width: var(--max-text);
+}
+
+.t-small {
+  font-size: var(--fs-small);
+  line-height: 1.55;
+  color: var(--c-text-2);
+}
+
+strong {
+  font-weight: var(--fw-semibold);
+}
+
+/* ---------- TEXTE COURANT ---------- */
+
+p,
+li {
+  max-width: var(--max-text);
+}
+
+/* Lien dans un paragraphe : jamais coloré, toujours souligné (§9.2.4).
+   Au survol il devient un aplat de la couleur de rubrique. */
+.prose a {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 3px;
+  transition: background-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.prose a:hover {
+  background: var(--line);
+  color: var(--c-ink);
+  text-decoration-color: transparent;
+}
+
+/* Dans une plaque pleine, le survol s'inverse : encre pleine, texte à la
+   couleur du fond. */
+.plate--solid .prose a:hover {
+  background: var(--c-ink);
+  color: var(--line);
+}
+
+.prose > * + * {
+  margin-top: var(--sp-5);
+}
+

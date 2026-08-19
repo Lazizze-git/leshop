@@ -1,0 +1,78 @@
+/* ============================================================
+   NAVIGATION (3/3) — rangée desktop
+   Référence : DIRECTION-ARTISTIQUE.md §10.7
+   ============================================================ */
+
+@media (min-width: 48rem) {
+  .nav__inner {
+    height: 64px;
+  }
+
+  .nav__links {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: var(--sp-5);
+  }
+
+  .nav__link {
+    position: relative;
+    gap: var(--sp-2);
+    /* Cible tactile 44px conservée en desktop : à 768px on est encore
+       très souvent sur une tablette, au doigt (§9.2.6). */
+    min-height: var(--dot-tap);
+    font-size: 1rem;
+    font-weight: var(--fw-medium);
+    letter-spacing: 0;
+  }
+
+  /* Soulignement tracé depuis la gauche, comme un trait de ligne.
+     Il est ancré au bas du LIEN (44px), pas au bas de la barre (64px) :
+     à `bottom: -2px` il chevauchait le filet de la barre et paraissait
+     décroché, suspendu sous la navigation. */
+  .nav__link::after {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: var(--rule-thin);
+    border-radius: var(--rule-thin-r);
+    background: var(--nav-line, var(--c-text));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--dur-base) var(--ease-out);
+  }
+
+  .nav__link:hover::after,
+  .nav__link[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  /* Page courante : la graisse suffit à la distinguer, sans déplacer
+     le libellé d'un seul pixel. */
+  .nav__link[aria-current="page"] {
+    font-weight: var(--fw-semibold);
+  }
+
+  .nav__link--cta {
+    padding: var(--sp-2) var(--sp-4);
+    font-size: var(--fs-small);
+  }
+
+  .nav__link--cta::after {
+    content: none;
+  }
+
+  .nav__burger,
+  .nav__foot {
+    display: none;
+  }
+}
+
+/* À partir de 1024px, la barre respire : l'écart repasse au cran du dessus. */
+@media (min-width: 64rem) {
+  .nav__links {
+    gap: var(--sp-6);
+  }
+}
