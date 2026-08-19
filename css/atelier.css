@@ -154,3 +154,15 @@
     padding: var(--sp-8);
   }
 }
+
+/* ---------- TAMPON DE PRODUCTION ----------
+   Posé au bout du trajet, aligné à droite : le cachet que la pièce reçoit
+   une fois la ligne parcourue. Il ferme la section, il ne la décore pas. */
+
+.tampon {
+  display: block;
+  width: clamp(88px, 12vw, 132px);
+  height: auto;
+  margin-top: var(--sp-7);
+  margin-left: auto;
+}

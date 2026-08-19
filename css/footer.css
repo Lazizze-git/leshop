@@ -26,6 +26,12 @@
   letter-spacing: -0.02em;
 }
 
+.footer__logo-mark {
+  display: block;
+  height: 30px;
+  width: auto;
+}
+
 .footer__tag {
   font-size: var(--fs-label);
   font-weight: var(--fw-semibold);

@@ -41,6 +41,14 @@
   color: var(--c-text);
 }
 
+/* Le logo est un SVG : on ne fixe que la hauteur, la largeur suit le
+   ratio. `display: block` supprime l'espace de ligne de base sous l'image. */
+.nav__logo-mark {
+  display: block;
+  height: 22px;
+  width: auto;
+}
+
 .nav__logo-tag {
   font-size: var(--fs-label);
   font-weight: var(--fw-semibold);

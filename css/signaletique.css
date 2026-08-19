@@ -50,15 +50,6 @@
   height: var(--dot-hero);
 }
 
-/* Seule pastille à porter encore un glyphe : la marque ® du logo. */
-.dot--neutral {
-  background: var(--c-text);
-  color: var(--c-ink);
-  font-size: 11px;
-  font-weight: var(--fw-bold);
-  line-height: 1;
-}
-
 /* Pastilles explicites par rubrique — indispensables partout où les cinq
    lignes coexistent quelle que soit la page courante : nav, footer, hub,
    liens de renvoi vers une autre rubrique. */
