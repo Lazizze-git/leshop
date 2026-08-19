@@ -9,7 +9,7 @@
    ajouter le moindre ornement.
    ============================================================ */
 
-@media (max-width: 47.999rem) {
+@media (max-width: 63.999rem) {
   .nav__links {
     position: fixed;
     inset: 56px 0 0 0;

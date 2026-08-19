@@ -28,19 +28,10 @@
 
 .footer__logo-mark {
   display: block;
-  height: 30px;
+  height: 28px;
   width: auto;
 }
 
-.footer__tag {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-text-2);
-}
-
-/* Les cinq lignes. Écart minimal de 8px entre deux cibles (§9.2.6). */
 .footer__legend {
   display: flex;
   flex-wrap: wrap;

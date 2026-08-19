@@ -45,16 +45,8 @@
    ratio. `display: block` supprime l'espace de ligne de base sous l'image. */
 .nav__logo-mark {
   display: block;
-  height: 22px;
+  height: 20px;
   width: auto;
-}
-
-.nav__logo-tag {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-text-2);
 }
 
 /* ---------- LIEN — base commune aux deux affichages ----------
@@ -83,6 +75,8 @@
 /* CTA : bouton plein, seule surface pleinement colorée de la barre. */
 .nav__link--cta {
   justify-content: center;
+  /* Filet de sécurité : un CTA qui se casse en trois lignes enfle en tache. */
+  white-space: nowrap;
   border: none;
   border-radius: var(--radius-pill);
   background: var(--line-5);

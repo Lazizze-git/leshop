@@ -3,7 +3,12 @@
    Référence : DIRECTION-ARTISTIQUE.md §10.7
    ============================================================ */
 
-@media (min-width: 48rem) {
+/* La rangée desktop ne démarre qu'à 1024px, pas à 768px. Mesuré : elle
+   réclame 880px pour tenir (logo 208 + liens 454 + CTA 145 + gouttières),
+   or 768px n'en offre que 704 — le bouton « Lancer un projet » se cassait
+   alors sur trois lignes. Les tablettes en portrait gardent donc le
+   panneau mobile, qui porte le même contenu sans le comprimer. */
+@media (min-width: 64rem) {
   .nav__inner {
     height: 64px;
   }
@@ -12,7 +17,7 @@
     display: flex;
     flex-direction: row;
     align-items: center;
-    gap: var(--sp-5);
+    gap: var(--sp-6);
   }
 
   .nav__link {
@@ -67,12 +72,5 @@
   .nav__burger,
   .nav__foot {
     display: none;
-  }
-}
-
-/* À partir de 1024px, la barre respire : l'écart repasse au cran du dessus. */
-@media (min-width: 64rem) {
-  .nav__links {
-    gap: var(--sp-6);
   }
 }

@@ -30,12 +30,13 @@
   padding-top: var(--sp-7);
 }
 
-/* Compense la navigation fixe (§10.7 : 56px mobile / 64px desktop). */
+/* Compense la navigation fixe : 56px jusqu'à 1024px, 64px au-delà.
+   Ce seuil DOIT rester aligné sur celui de nav-desktop.css. */
 .page {
   padding-top: 56px;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 64rem) {
   .page {
     padding-top: 64px;
   }

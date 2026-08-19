@@ -32,7 +32,7 @@ export function initNav() {
   // Passage en desktop menu ouvert (rotation de tablette, redimensionnement) :
   // le panneau disparaît mais `menu-open` resterait posé sur <html>, ce qui
   // bloquerait le défilement de la page entière. On referme donc l'état.
-  const desktop = window.matchMedia("(min-width: 48rem)");
+  const desktop = window.matchMedia("(min-width: 64rem)");
   const closeOnDesktop = (event) => {
     if (event.matches && isOpen()) setState(false);
   };
