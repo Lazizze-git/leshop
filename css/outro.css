@@ -40,9 +40,33 @@
   letter-spacing: -0.02em;
 }
 
+/* Le symbole ferme la plaque. En mobile il passe sous le titre, à gauche,
+   là où la largeur manque pour le mettre à côté. */
+.outro__symbole {
+  grid-column: 1;
+  grid-row: 3;
+  display: block;
+  width: auto;
+  height: 48px;
+}
+
 @media (min-width: 48rem) {
   .outro__plate {
     padding: var(--sp-8);
     gap: var(--sp-6) var(--sp-7);
+  }
+
+  /* En desktop il remonte à droite du titre : le filet et le ©26 ouvrent
+     la plaque en haut, le titre et le symbole la ferment en bas. */
+  .outro__title {
+    grid-column: 1;
+  }
+
+  .outro__symbole {
+    grid-column: 2;
+    grid-row: 2;
+    align-self: end;
+    justify-self: end;
+    height: 72px;
   }
 }
