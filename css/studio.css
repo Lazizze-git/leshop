@@ -1,36 +1,10 @@
 /* ============================================================
    PAGE 1 — STUDIO (ligne verte)
-   Convictions posées sur le noir : chaque bloc reste sous les
-   six lignes, la plaque de lecture n'est pas nécessaire (§5.2).
+   Les convictions sont passées en rangées numérotées pleine
+   largeur (.numbered, rubrique.css) : le chiffre tient la
+   marge, le propos occupe la colonne de lecture. Il ne reste
+   ici que la bande « racines » et ses repères chiffrés.
    ============================================================ */
-
-.convictions__grid {
-  display: grid;
-  gap: var(--sp-6);
-}
-
-/* Trois segments de la même ligne, un par conviction. */
-.conviction {
-  display: grid;
-  gap: var(--sp-3);
-  align-content: start;
-}
-
-.conviction::before {
-  content: "";
-  width: 100%;
-  height: var(--rule-thin);
-  margin-bottom: var(--sp-2);
-  border-radius: var(--rule-thin-r);
-  background: var(--line);
-}
-
-@media (min-width: 48rem) {
-  .convictions__grid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: var(--sp-5);
-  }
-}
 
 /* ---------- NÉ AU CŒUR DE MEMORIES STORE ----------
    La respiration entre deux zones de lecture : bande noire,
@@ -54,23 +28,10 @@
   align-content: start;
 }
 
-.racines__meta {
-  display: grid;
-  gap: var(--sp-5);
-  margin-top: var(--sp-5);
-}
-
-.racines__meta > div {
-  display: grid;
-  gap: var(--sp-3);
-  align-content: start;
-}
-
-@media (min-width: 30rem) {
-  .racines__meta {
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--sp-6);
-  }
+/* Les quatre repères ferment la bande : ils se posent sur le noir,
+   séparés du récit par une pleine respiration. */
+.racines__stats {
+  margin-top: var(--sp-8);
 }
 
 @media (min-width: 48rem) {
@@ -78,5 +39,9 @@
     grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
     align-items: center;
     gap: var(--sp-7);
+  }
+
+  .racines__stats {
+    margin-top: var(--sp-9);
   }
 }

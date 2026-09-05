@@ -1,0 +1,98 @@
+/* ============================================================
+   LISTE TABULAIRE — .index
+   Numéro, intitulé, précision. Une énumération de plus de trois
+   entrées ne se met pas en puces : elle se met en tableau
+   d'affichage. Suite d'editorial.css : à charger juste après lui.
+   ============================================================ */
+
+
+.index {
+  display: grid;
+}
+
+.index__row {
+  display: grid;
+  grid-template-columns: 2.5rem minmax(0, 1fr);
+  column-gap: var(--sp-4);
+  row-gap: var(--sp-2);
+  align-items: baseline;
+  max-width: none;
+  padding-block: var(--sp-4);
+  border-top: var(--border-structure) solid var(--c-hairline);
+}
+
+.index__row:last-child {
+  border-bottom: var(--border-structure) solid var(--c-hairline);
+}
+
+.index__num {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  line-height: 1.5;
+  letter-spacing: var(--ls-label);
+  color: var(--line);
+}
+
+.index__label {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: 1.3;
+  letter-spacing: -0.01em;
+}
+
+.index__note {
+  grid-column: 2;
+  max-width: var(--max-text);
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
+}
+
+/* En pleine largeur seulement, la précision passe en troisième colonne :
+   dans une colonne étroite elle se casserait en mots isolés. */
+@media (min-width: 48rem) {
+  .index__row {
+    padding-block: var(--sp-5);
+  }
+
+  .index--wide .index__row {
+    grid-template-columns: 3.5rem minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: var(--sp-5);
+  }
+
+  .index--wide .index__note {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* Dans une plaque, la dernière rangée n'est pas close : le bord de la
+   plaque fait déjà cet office, et un filet à quelques pixels de lui se
+   lit comme une erreur de gouttière. */
+.plate .index__row:last-child {
+  border-bottom: none;
+}
+
+/* Sur la plaque sombre, le filet capillaire tombe à 1,35:1 et disparaît :
+   il reprend la couleur de bordure du système, qui y tient 2,86:1. */
+.plate .index__row {
+  border-color: var(--c-rule);
+}
+
+/* Sur un aplat plein à la couleur de la rubrique, tout passe en
+   encre — le filet comme le numéro. */
+.plate--solid .index__row,
+.plate--line .index__row {
+  border-color: color-mix(in srgb, var(--c-ink) 18%, transparent);
+}
+
+.plate--solid .index__num,
+.plate--line .index__num {
+  color: var(--c-ink);
+  opacity: 0.6;
+}
+
+.plate--solid .index__note,
+.plate--line .index__note {
+  color: var(--c-ink);
+  opacity: 0.78;
+}

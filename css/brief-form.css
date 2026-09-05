@@ -1,0 +1,187 @@
+/* ============================================================
+   BRIEF — la grille numérotée du formulaire (3/3 de contact.css)
+   Le formulaire n'est pas une pile de champs : c'est une suite de
+   six questions numérotées, séparées par un filet d'encre. On
+   voit d'un coup d'œil combien il en reste — la première raison
+   pour laquelle un formulaire long est abandonné.
+   ============================================================ */
+
+.brief-form__intro {
+  max-width: var(--max-text);
+  font-size: var(--fs-lead);
+  line-height: var(--lh-lead);
+}
+
+.brief-row {
+  display: grid;
+  gap: var(--sp-4);
+  padding-top: var(--sp-6);
+  border-top: var(--border-structure) solid
+    color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+
+.brief-row__num {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  color: var(--c-ink);
+  opacity: 0.6;
+}
+
+.brief-row__ask {
+  display: grid;
+  gap: var(--sp-1);
+  align-content: start;
+}
+
+.brief-row__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: var(--ls-h3);
+  text-wrap: balance;
+}
+
+.brief-row__hint {
+  font-size: var(--fs-small);
+  color: var(--c-ink);
+  opacity: 0.78;
+}
+
+.brief-row__answer {
+  display: grid;
+  gap: var(--sp-4);
+  align-content: start;
+}
+
+@media (min-width: 30rem) {
+  .brief-row__answer--pair {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (min-width: 64rem) {
+  .brief-row {
+    grid-template-columns: 3rem minmax(0, 15rem) minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    padding-top: var(--sp-7);
+  }
+
+  .brief-row__num {
+    grid-column: 1;
+  }
+
+  .brief-row__ask {
+    grid-column: 2;
+  }
+
+  .brief-row__answer {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+/* ---------- CHOIX EN PASTILLES ----------
+   La case à cocher native est conservée pour l'accessibilité et le
+   clavier ; l'apparence est portée par le libellé frère, sélectionné
+   par `:checked + span` — pris en charge partout, contrairement à
+   `:has()`. Un choix retenu s'inverse en encre pleine. */
+
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+}
+
+.choice {
+  display: inline-flex;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}
+
+.choice__text {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--dot-tap);
+  padding: var(--sp-3) var(--sp-5);
+  border: var(--border-structure) solid
+    color-mix(in srgb, var(--c-ink) 40%, transparent);
+  border-radius: var(--radius-pill);
+  font-size: var(--fs-small);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
+  color: var(--c-ink);
+  transition: background-color var(--dur-base) var(--ease-out),
+    border-color var(--dur-base) var(--ease-out),
+    color var(--dur-base) var(--ease-out);
+}
+
+.choice:hover .choice__text {
+  border-color: var(--c-ink);
+}
+
+.choice input:checked + .choice__text {
+  background: var(--c-ink);
+  border-color: var(--c-ink);
+  color: var(--line);
+  font-weight: var(--fw-semibold);
+}
+
+.choice input:focus-visible + .choice__text {
+  outline: 3px solid var(--c-ink);
+  outline-offset: 3px;
+}
+
+/* ---------- PIED DU FORMULAIRE ---------- */
+
+.brief-form__foot {
+  display: grid;
+  gap: var(--sp-4);
+  padding-top: var(--sp-6);
+  border-top: var(--border-structure) solid
+    color-mix(in srgb, var(--c-ink) 22%, transparent);
+}
+
+.brief-form__send {
+  width: 100%;
+}
+
+.brief-form__legal {
+  max-width: var(--max-text);
+  font-size: var(--fs-small);
+  color: var(--c-ink);
+  opacity: 0.78;
+}
+
+/* Sur grand écran le bouton reprend sa largeur naturelle : un bouton
+   d'un mètre de large ne se lit plus comme une cible, mais comme une
+   bande. La mention légale prend la place libérée à côté. */
+@media (min-width: 48rem) {
+  .brief-form__foot {
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    column-gap: var(--sp-6);
+  }
+
+  /* Placement automatique, pas de rangée imposée : masqué, le message
+     d'erreur sort de la grille au lieu d'y laisser un trou. */
+  .brief-form__error {
+    grid-column: 1 / -1;
+  }
+
+  .brief-form__send {
+    grid-column: 1;
+    width: auto;
+    min-width: 16rem;
+  }
+
+  .brief-form__legal {
+    grid-column: 2;
+  }
+}

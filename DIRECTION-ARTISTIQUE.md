@@ -19,6 +19,15 @@ La référence est l'infographie du métro de New York — mais pas comme décor
 
 **La métaphore reste au niveau de la navigation. Elle ne descend jamais dans le décor.**
 
+> **RÈGLE ABSOLUE — la métaphore ne s'écrit jamais (demande client).**
+> Le vocabulaire ferroviaire est un **outil de conception**, pas un vocabulaire de marque. Il vit dans ce document, dans les noms de classes et dans les commentaires du code. **Il ne doit apparaître dans aucun texte lu par un visiteur** — ni titre, ni intitulé, ni libellé, ni texte alternatif, ni `aria-label`.
+>
+> Sont proscrits à l'écran : *ligne* (au sens de rubrique), *station*, *arrêt*, *terminus*, *quai*, *correspondance*, *trajet*, *plan du réseau*, *prochain arrêt*.
+>
+> On écrit normalement : « Ce que nous faisons » et non « La ligne 2, arrêt par arrêt » ; « 01 / 02 / 03 » et non « Station 2.1 » ; « Cinq étapes » et non « Cinq arrêts » ; « La suite » et non « Prochain arrêt ».
+>
+> Ce que le visiteur perçoit, c'est le **système visuel** — une couleur par rubrique, un trait, une pastille, une micro-typo de signalétique. Il n'a pas besoin qu'on lui explique d'où il vient, et le lui dire faisait passer le site pour une agence qui se raconte plutôt que pour un studio qui produit.
+
 **La règle qui sauve le fond noir :** tout texte long est posé sur une **plaque claire** — l'équivalent du panneau de quai éclairé. On lit sur du clair, on navigue sur du noir. Voir §9.
 
 ---
@@ -126,7 +135,7 @@ Cinq lignes, cinq pages. **Une couleur = une rubrique, à vie.** Numérotation t
 | **1** | studio.html | `--line-1` | `#3ECF6E` | **9,57:1** ✅ | **9,32:1** ✅ |
 | **2** | services.html | `--line-2` | `#5B9DFF` | **7,13:1** ✅ | **6,94:1** ✅ |
 | **3** | realisations.html | `--line-3` | `#F6C700` | **12,10:1** ✅ | **11,78:1** ✅ |
-| **4** | atelier.html | `--line-4` | `#FF7ACF` | **8,26:1** ✅ | **8,04:1** ✅ |
+| **4** | production.html | `--line-4` | `#FF7ACF` | **8,26:1** ✅ | **8,04:1** ✅ |
 | **5** | contact.html | `--line-5` | `#FF6B5E` | **6,95:1** ✅ | **6,76:1** ✅ |
 
 **Les cinq passent AA et AAA dans les deux usages.** C'est l'avantage structurel du fond noir : un seul jeu de valeurs, aucune exception, aucune couleur interdite en texte. La contrainte « le jaune ne porte jamais de texte » de la v1.0 **disparaît**.
@@ -172,7 +181,7 @@ Réutilisation stricte, aucune couleur nouvelle : succès = `--line-1`, erreur =
 - **Surface colorée ≤ 35% du premier écran, hors accueil.** Le plafond était de 20% tant que la couleur n'était qu'un accent. Depuis que la plaque de lecture est elle-même un aplat de la couleur de la rubrique, la couleur porte le contenu : le seuil est relevé. Il reste un plafond — au-delà de 35%, la page cesse d'être un plan sombre ponctué de couleur pour devenir une page colorée.
 - **L'accueil est explicitement exempté de ce plafond.** Son hub *est* le plan du réseau : cinq cellules colorées ne peuvent pas tenir sous 20%. Mesuré à **32,6%**, et c'est voulu. La contrepartie : l'accueil ne porte aucun texte long, donc aucune fatigue de lecture.
 - **Surface claire (`--c-paper`) : 15 à 35% du premier écran sur toute page portant du texte long.** En dessous, la lecture devient pénible ; au-dessus, on perd la DA. L'accueil et Réalisations en sont dispensés : ils ne portent que des textes courts.
-- **Pas plus de 80% de noir *nu*.** « Nu » veut dire : sans plaque, sans couleur, sans image dans le champ de vision. Un écran à 82% de pixels noirs mais structuré par un trait de rubrique, un composant de ligne et deux plaques n'est pas nu — c'est le cas d'`atelier.html`, et il est conforme. Un écran réellement nu est un écran mort.
+- **Pas plus de 80% de noir *nu*.** « Nu » veut dire : sans plaque, sans couleur, sans image dans le champ de vision. Un écran à 82% de pixels noirs mais structuré par un trait de rubrique, un composant de ligne et deux plaques n'est pas nu — c'est le cas de `production.html`, et il est conforme. Un écran réellement nu est un écran mort.
 
 **Valeurs mesurées** (premier écran, 1440 × 900, échantillonnage pixel) :
 
@@ -533,14 +542,23 @@ Ce sont elles qui rendent le choix « noir partout » tenable. Aucune n'est opti
 
 ## 10. Application page par page
 
-### 10.1 `index.html` — LE PLAN DU RÉSEAU
+### 10.1 `index.html` — L'ACCUEIL
 
 - **Fond noir plein écran** (l'accueil actuel est déjà sombre : c'est la page qui bouge le moins).
 - **Hero** : `--fs-display` en capitales, `--c-text`, aligné à gauche, max 3 lignes. « Bien plus que du textile. Une identité qui se porte. » Au-dessus : label 13px caps `PRODUCTION TEXTILE — BRAND IDENTITY — LAUSANNE`. Sous le titre : un `--rule-bold` en `--c-text` sur 50% de largeur.
-- **Hub** = grille de cellules §6.3 (remplacement direct de `.hub__grid`). Les 5 rubriques, chacune avec sa pastille numérotée et sa couleur. **Seule vue où les 5 lignes coexistent.**
-- **Pas de légende sous le hub.** Elle a existé puis a été retirée : le hub *est* la légende — cinq cases, cinq couleurs, cinq noms, en grand. La répéter en miniature juste en dessous, alors que le footer la reprend déjà sur chaque page, faisait apparaître la même rangée de pastilles trois fois sur un seul écran. La légende du réseau vit désormais au seul endroit où elle informe vraiment : le footer, où elle est le seul rappel des cinq lignes (§10.7).
+- **Hub** = grille de cellules §6.3. Les 5 rubriques, chacune avec sa couleur. **Seule vue où les 5 rubriques coexistent.**
+- **Dans une case, le nom de la rubrique est le gros ; la phrase est le petit.** L'inverse était en place — la phrase en `--fs-h2`, le nom en micro-typo au-dessus — et c'est ce qui a fait sauter la grille sur mobile : aucune case de la largeur d'un pouce ne porte « Design, production, communication » sans le couper. On navigue en cherchant un nom, pas un slogan.
+- **Cases inégales, jamais six identiques** : une large (la rubrique vitrine), deux moitiés, la photo en bande, deux moitiés. C'est le principe de toute grille de tuiles qui tient — la régularité parfaite se lit comme un tableau, pas comme une entrée.
+- **Pas de légende sous le hub.** Elle a existé puis a été retirée : le hub *est* la légende — cinq cases, cinq couleurs, cinq noms, en grand. La répéter en miniature juste en dessous faisait apparaître la même rangée de pastilles deux fois sur un seul écran.
+- La légende a également été retirée du footer (demande client) : sur les pages intérieures, les rubriques sont déjà portées par la barre de navigation (§10.7).
 - **Outro manifesto** : `.plate--solid` pleine largeur, texte `--c-ink` en `--fs-h2`, `©26` en haut à droite. L'accueil n'appartenant à aucune rubrique, `--line` y vaut `--c-text` : la plaque y est donc **crème**, et reste l'unique grande surface claire de la page — elle marque le point d'arrivée.
 - Le mécanisme `100svh` du premier écran est **conservé** (desktop ≥768 et ≥40rem de haut).
+
+> **Révision — le titre ne se sacrifie jamais.** Sur mobile, le `h1` était *masqué visuellement* pour faire tenir les six cases dans le premier écran. Une demi-colonne de 145px ne peut pas porter la phrase « Design, production, communication » : elle se coupait en « COMMUNICA-TION », et « VOLUME » en « VO-LUME ». On amputait le message d'accueil pour sauver une grille qui ne tenait pas debout. Le titre est rétabli **et** le quadrillage conservé : ce qui l'a rendu tenable, c'est d'avoir mis le nom de la rubrique en gros à la place de la phrase, et d'avoir lié le corps à la largeur de la case.
+
+> **Le corps des titres de case suit la largeur de LA CASE** (`clamp(1.25rem, 8.5cqw, --fs-h2)` sur un conteneur `inline-size`), jamais celle de la fenêtre. « COMMUNICATION » fait huit fois son corps en largeur ; or une case peut être large ou étroite à largeur de fenêtre identique, selon le nombre de colonnes et selon qu'elle en occupe une ou deux. Les points de rupture devinaient cette largeur et se trompaient. **Aucune césure** (`hyphens: none`) : un mot coupé en deux sur une case d'accueil se lit comme un défaut.
+
+> **L'axe de chasse d'Archivo doit être servi.** `font-stretch: 88%` — le mécanisme prévu au §6.3 pour faire tenir les mots longs — n'agit que si la fonte est chargée **avec son axe `wdth`**. Sans lui, la déclaration est ignorée en silence et la grille se met à couper les mots. La feuille de style de la fonte, dans le `<head>` de chaque page, doit demander `Archivo:wdth,wght@62..125,400..700`.
 
 ### 10.2 `studio.html` — LIGNE 1 (vert `#3ECF6E`)
 
@@ -551,11 +569,20 @@ Ce sont elles qui rendent le choix « noir partout » tenable. Aucune n'est opti
 
 ### 10.3 `services.html` — LIGNE 2 (bleu `#5B9DFF`)
 
-- Les trois métiers (design / production / communication) = **trois stations sur une même ligne**. Rendu : trois `.plate--solid` bleues empilées, reliées par un trait bleu vertical de 8px à gauche (coudes 90° arrondis à 16px) tracé **sur le fond noir**, avec une `.dot` bleue à chaque intersection. La numérotation des arrêts vit dans le texte (« Station 2.1 »), pas dans la pastille (§5.1).
-- La ligne verticale bleue vit dans le noir, les descriptifs vivent dans le clair : la métaphore et la lecture ne se marchent pas dessus.
-- Sur mobile, le trait vertical passe en gouttière gauche ; les plaques restent pleine largeur.
-- Process : liste ordonnée avec pastilles bleues, séparateurs `--rule-thin`, sur plaque claire.
-- FAQ : accordéon en `.plate--solid`, question 18px/600 `--c-ink`, réponse 16px/400. **Le contenu de FAQ est le texte le plus long du site — il ne va jamais sur fond noir.**
+> **Révision — lisibilité mobile.** Les trois métiers étaient trois `.plate--solid` bleues reliées par un trait vertical de 8px en gouttière gauche. Sur 390px, ce trait (44px de gouttière) et les marges de la plaque ne laissaient que ~290px au texte : la colonne de lecture tombait sous les 30 caractères, chaque prestation se cassait en trois lignes, et les trois pavés bleus faisaient 2500px d'affilée. Le dispositif a été retiré.
+
+- Les trois métiers (design / production / communication) = **trois stations sur une même ligne**. Rendu : trois blocs posés **sur le fond noir**, chacun ouvert par un **segment de ligne horizontal** — `--rule-mid` (8px) à la couleur de la rubrique, pleine largeur, avec un **point de station** (`.station`, 12px, `--c-text`) posé dessus. Ni plaque, ni carte, ni trait vertical.
+- **Le point de station glisse d'un métier au suivant** : un sixième, la moitié, cinq sixièmes. En descendant la page, on voit la rame avancer sur la ligne. C'est ce que disait le trait vertical, mais à l'horizontale — il ne coûte plus un pixel de largeur au texte, ce qui était tout le problème sur mobile.
+- Le segment se trace à l'entrée en vue (`scaleX`, `--dur-line`, linéaire), puis le point apparaît. Même geste que la barre de rubrique (§8.3). La couleur vit sur un pseudo-élément et non sur le bloc : mise à l'échelle sur le bloc, la pastille se serait aplatie avec le trait.
+- La numérotation des arrêts vit dans le texte (« Station 2.1 »), à la couleur de la rubrique (§5.1).
+- Toute la largeur revient au texte. Sur ≥1024px, le bloc passe en deux colonnes : libellé de station + titre à gauche, descriptif et prestations à droite ; le segment, lui, court sur les deux.
+- Les prestations (`.offer`) sont **les arrêts de ce métier** : un point de station à la couleur de la rubrique, l'intitulé en micro-typo capitale — la même que les cartouches de `.meta-bar` et de `.specs` —, la précision en dessous. Aucun filet entre les rangées : ce sont les points qui marquent le rythme, comme sur le plan.
+- L'inversion habituelle s'applique (§5.1) : sur le segment coloré le point de station est crème pour s'en détacher ; sur le noir, il prend la couleur de la ligne.
+- **Aucun numéro** sur les prestations : une énumération de trois à cinq entrées n'a pas besoin d'être comptée, et la numérotation est déjà portée par la station (« 2.1 », « 2.2 », « 2.3 »).
+- La métaphore de la ligne n'est pas perdue pour autant : le trait continue de vivre sur `production.html`, où il a la place de se déployer.
+- **L'aplat bleu ne subsiste que là où il compte** : le trajet en cinq arrêts et l'appel à l'action. Deux blocs de couleur par page, pas cinq — sinon la couleur ne signale plus rien.
+- Process : liste ordonnée avec points de station, séparateurs `--rule-thin`, sur `.plate--solid`.
+- FAQ : accordéon **sur le noir**, structuré au filet capillaire — voir l'exception documentée dans le README. Les réponses tiennent en deux ou trois lignes, elles ne relèvent pas de la lecture longue.
 
 ### 10.4 `realisations.html` — LIGNE 3 (jaune `#F6C700`)
 
@@ -565,13 +592,16 @@ Ce sont elles qui rendent le choix « noir partout » tenable. Aucune n'est opti
 - Un cas mis en avant occupe une bande pleine largeur en aplat jaune, texte `--c-ink`, image à droite. **Unique grande surface jaune du site**, plafonnée à 20% du viewport (§3.6).
 - Galerie (`gallery-*.jpg`) : grille serrée, gap 8px, aucun survol coloré, aucun zoom.
 
-### 10.5 `atelier.html` — LIGNE 4 (magenta `#FF7ACF`)
+### 10.5 `production.html` — LIGNE 4 (magenta `#FF7ACF`)
 
-- Concept fort : **Lausanne × Portugal = deux terminus d'une même ligne.**
-- Composant dédié, posé sur le fond noir : un trait magenta horizontal de 14px, une `.dot--tap` magenta à chaque extrémité (« LAUSANNE » / « PORTUGAL »), et 2 à 3 **points de station clairs** (`--c-text`, 12px) intermédiaires — les étapes de production : coupe, impression, finition. Labels 13px caps `--c-text-2` sous chaque point.
+> **Révision — retour client.** La rubrique s'appelait « Atelier » et reposait sur « Lausanne × Portugal ». Le client a demandé de l'intituler *production textile* et de retirer toute mention du Portugal : il travaille avec **plusieurs usines**, dont aucune n'est nommée ici. Le concept ne repose donc plus sur une géographie mais sur une **échelle**.
+
+- Concept fort : **le trajet d'une pièce, de l'atelier à la livraison.**
+- Composant dédié, posé sur le fond noir : un trait magenta horizontal de 14px, une `.dot--tap` magenta à chaque extrémité (« ATELIER » / « LIVRAISON »), et 3 **points de station clairs** (`--c-text`, 12px) intermédiaires — les étapes de production : coupe, impression, finition. Labels 13px caps `--c-text-2` sous chaque point.
 - C'est la page la plus proche de la carte de 1972 : trait coloré sur noir, labels clairs alignés à gauche.
 - Sur mobile, le trait bascule en **vertical** — seul composant du site qui change d'orientation.
-- Descriptif de l'atelier : `.plate--solid`. Photos d'atelier posées sur le noir, coins vifs.
+- Les deux échelles — l'atelier de Lausanne, le réseau d'usines partenaires — sont deux `.plate` sombres bordées, alignées en hauteur. **Aucune usine n'est nommée, aucun pays n'est cité** : la page ne promet que le standard, jamais une adresse.
+- Photos d'atelier posées sur le noir, coins vifs.
 
 ### 10.6 `contact.html` — LIGNE 5 (rouge `#FF6B5E`)
 
@@ -587,7 +617,7 @@ Ce sont elles qui rendent le choix « noir partout » tenable. Aucune n'est opti
 - Liens desktop : `.dot--xs` colorée + libellé `--c-text` 16px. Page courante : la pastille passe en `.dot` 32px et un `--rule-thin` de sa couleur se trace sous le lien.
 - Menu mobile : panneau `--c-bg` plein écran (opaque, jamais translucide), liens en `--fs-h2` `--c-text` — **pas colorés**, la couleur reste dans la pastille à gauche —, séparés par des `--rule-thin` en `--c-rule`.
 - CTA « Lancer un projet » : bouton pill `--line-5` plein, texte `--c-ink`, hauteur 44px minimum.
-- Footer : fond `--c-bg`, filet haut `2px --c-rule`, les 5 `.dot--xs` en rangée avec leurs libellés — la légende du réseau, rappelée en bas de chaque page.
+- Footer : fond `--c-bg`, filet haut `2px --c-rule`. **Deux blocs seulement** — le lockup à gauche, la mention légale à droite. Ni légende des lignes, ni mention des lieux de production : retirées à la demande du client. Le footer ferme la page, il ne renavigue pas.
 
 ---
 

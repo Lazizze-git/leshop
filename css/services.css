@@ -1,82 +1,149 @@
 /* ============================================================
    PAGE 2 — SERVICES (ligne bleue)
-   Les trois métiers sont trois stations d'une même ligne : le
-   trait bleu vit sur le noir, les descriptifs vivent sur le
-   clair. La métaphore et la lecture ne se marchent pas dessus.
+
+   Les trois métiers étaient enfermés dans trois aplats bleus,
+   reliés par un trait vertical de 44px. Sur un écran de 390px,
+   ce trait et les marges de la plaque ne laissaient que ~290px
+   au texte : la colonne de lecture tombait sous les 30 caractères
+   et chaque prestation se cassait en trois lignes. Trois pavés de
+   couleur saturée de 850px de haut se suivaient, soit 2500px de
+   bleu d'affilée.
+
+   Les métiers vivent désormais sur le noir, séparés par un filet
+   pleine largeur — le modèle des pages de prestations d'Instrument
+   et de Phantom. Toute la largeur revient au texte, la page perd
+   un tiers de sa hauteur, et l'aplat bleu ne subsiste que là où
+   il compte : le trajet en cinq arrêts et l'appel à l'action.
+
+   La métaphore de la ligne n'est pas perdue : le libellé de
+   station reste, à la couleur de la rubrique, et le trait
+   continue de vivre sur `production.html`, où il a la place.
    Référence : DIRECTION-ARTISTIQUE.md §10.3
    ============================================================ */
 
 .metiers__list {
-  --metier-gap: var(--sp-6);
   display: grid;
-  gap: var(--metier-gap);
 }
 
-/* Le plafond de 60ch de base.css vise le texte, pas les listes qui portent
-   une mise en page : ici, l'item est la ligne entière. */
-.metiers__list .metier {
-  max-width: none;
-}
-
+/* Le plafond de 60ch de base.css vise le texte, pas un élément qui porte
+   une mise en page : ici, l'item est le métier entier. */
 .metier {
-  position: relative;
   display: grid;
-  grid-template-columns: var(--dot-tap) minmax(0, 1fr);
-  gap: var(--sp-4);
+  gap: var(--sp-5);
+  max-width: none;
+  padding-block: var(--sp-6) var(--sp-7);
 }
 
-/* Le trait de ligne, d'une station à la suivante. Il court dans
-   la gouttière de gauche, jamais sous une plaque : aucun texte ne
-   se pose sur un trait (§5.3). */
-.metier:not(:last-child)::before {
+/* ---------- LE SEGMENT DE LIGNE ----------
+   Le séparateur n'est pas un filet neutre : c'est la ligne 2, à sa
+   couleur, à l'épaisseur `--rule-mid` — un cran sous la barre de
+   rubrique (14px), un cran au-dessus du filet capillaire des listes.
+
+   Le point de station glisse le long du segment d'un métier à l'autre :
+   un sixième, la moitié, cinq sixièmes. En descendant la page, on voit
+   la rame avancer sur la ligne. C'est ce que le trait vertical disait
+   avant, mais posé à l'horizontale — il ne coûte plus un pixel de
+   largeur au texte, ce qui était tout le problème sur mobile.
+
+   Il se pose sur toute la largeur, y compris en deux colonnes. */
+
+.metier__track {
+  position: relative;
+  display: block;
+  grid-column: 1 / -1;
+  height: var(--rule-mid);
+}
+
+/* La couleur vit sur un pseudo-élément, pas sur le bloc : c'est lui qui se
+   trace, pendant que le point de station reste rond. Mise à l'échelle sur
+   le bloc, la pastille se serait aplatie avec le trait. */
+.metier__track::before {
   content: "";
   position: absolute;
-  left: calc((var(--dot-tap) - var(--rule-mid)) / 2);
-  top: calc(var(--dot-tap) / 2);
-  bottom: calc(-1 * (var(--metier-gap) + var(--dot-tap) / 2));
-  width: var(--rule-mid);
+  inset: 0;
   border-radius: var(--rule-mid-r);
   background: var(--line);
+  transform-origin: left center;
 }
 
-/* La pastille passe au-dessus du trait qu'elle interrompt. */
-.metier > .dot {
-  position: relative;
-  align-self: start;
+.metier__track > .station {
+  position: absolute;
+  top: 50%;
+  left: var(--stop);
+  transform: translate(-50%, -50%);
 }
 
-.metier__plate {
-  display: grid;
-  gap: var(--sp-4);
-  padding: var(--sp-5);
+/* Tracé à l'entrée en vue — même geste que la barre de rubrique (§8.3).
+   Piloté par l'état que le parent porte déjà : aucun observateur en plus. */
+html.js .metier.reveal .metier__track::before {
+  transform: scaleX(0);
+  transition: transform var(--dur-line) var(--ease-line);
 }
 
-.metier__head,
-.metier__body {
+html.js .metier.reveal .metier__track > .station {
+  opacity: 0;
+  transition: opacity var(--dur-base) var(--ease-out) var(--dur-line);
+}
+
+html.js .metier.reveal.is-visible .metier__track::before {
+  transform: scaleX(1);
+}
+
+html.js .metier.reveal.is-visible .metier__track > .station {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.js .metier.reveal .metier__track::before {
+    transform: none;
+  }
+
+  html.js .metier.reveal .metier__track > .station {
+    opacity: 1;
+  }
+}
+
+.metier:nth-child(1) { --stop: 16.667%; }
+.metier:nth-child(2) { --stop: 50%; }
+.metier:nth-child(3) { --stop: 83.333%; }
+
+.metier__id {
   display: grid;
   gap: var(--sp-3);
   align-content: start;
 }
 
-@media (min-width: 48rem) {
-  .metiers__list {
-    --metier-gap: var(--sp-7);
-  }
+/* Le titre porte seul le poids que la plaque portait avant lui. */
+.metier__title {
+  font-size: var(--fs-h2);
+  font-weight: var(--fw-bold);
+  line-height: 1.05;
+  letter-spacing: var(--ls-h2);
+  text-wrap: balance;
+}
 
-  .metier {
-    gap: var(--sp-5);
-  }
+.metier__body {
+  display: grid;
+  gap: var(--sp-5);
+  align-content: start;
+}
 
-  .metier__plate {
-    padding: var(--sp-6);
-  }
+.metier__lead {
+  max-width: var(--max-text);
+  color: var(--c-text-2);
 }
 
 @media (min-width: 64rem) {
-  .metier__plate {
-    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
-    gap: var(--sp-6);
-    align-items: start;
+  .metier {
+    grid-template-columns: minmax(0, 19rem) minmax(0, 1fr);
+    column-gap: var(--sp-7);
+    padding-block: var(--sp-6) var(--sp-8);
+  }
+
+  /* Le segment court sur toute la largeur : le titre et les prestations
+     s'accrochent dessous, comme deux quais du même arrêt. */
+  .metier__track {
+    margin-bottom: var(--sp-3);
   }
 }
 
@@ -108,30 +175,4 @@
     align-items: center;
     gap: var(--sp-7);
   }
-}
-
-/* ---------- TÉMOIGNAGE ----------
-   Bloc court : la plaque sombre suffit, avec sa bordure
-   obligatoire (§3.5.9). */
-
-.temoignage {
-  display: grid;
-  gap: var(--sp-4);
-  max-width: 44rem;
-}
-
-.temoignage blockquote {
-  font-size: var(--fs-plate);
-  font-weight: var(--fw-semibold);
-  line-height: var(--lh-plate);
-  letter-spacing: var(--ls-h3);
-  max-width: var(--max-text);
-}
-
-.temoignage figcaption {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  font-size: var(--fs-small);
-  color: var(--c-text-2);
 }

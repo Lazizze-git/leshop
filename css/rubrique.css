@@ -1,0 +1,107 @@
+/* ============================================================
+   RUBRIQUE — repères de lecture d'une page intérieure
+   En-tête de section numéroté · bloc numéroté grand format.
+   Suite d'editorial.css : à charger juste après lui.
+   ============================================================ */
+
+/* ---------- EN-TÊTE DE SECTION NUMÉROTÉ ----------
+   Le numéro n'est pas un ornement : il dit combien d'arrêts
+   compte la page et où l'on en est. Il s'aligne sur le label,
+   séparé par un filet capillaire pleine largeur. */
+
+.head--counted {
+  gap: 0;
+}
+
+.head__top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  padding-bottom: var(--sp-4);
+  margin-bottom: var(--sp-5);
+  border-bottom: var(--border-structure) solid var(--c-hairline);
+}
+
+/* Certaines sections n'ont pas de titre sous le filet : la bande de
+   repère porte alors seule la respiration, sans la doubler. */
+.head__top:last-child {
+  margin-bottom: 0;
+}
+
+.head__count {
+  flex-shrink: 0;
+  color: var(--line);
+}
+
+.head--counted > .t-h2 {
+  max-width: 22ch;
+}
+
+/* ---------- BLOC NUMÉROTÉ GRAND FORMAT — .numbered ----------
+   Une conviction, un principe, une étape. Le numéro tient la
+   marge de gauche, le titre et le texte se partagent le reste :
+   la rangée se lit d'un seul mouvement, du chiffre au propos. */
+
+.numbered {
+  display: grid;
+}
+
+.numbered__row {
+  display: grid;
+  gap: var(--sp-3);
+  max-width: none;
+  padding-block: var(--sp-6);
+  border-top: var(--border-structure) solid var(--c-hairline);
+}
+
+.numbered__row:last-child {
+  border-bottom: var(--border-structure) solid var(--c-hairline);
+}
+
+.numbered__num {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  color: var(--line);
+}
+
+.numbered__title {
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-semibold);
+  line-height: 1.15;
+  letter-spacing: var(--ls-h3);
+  text-wrap: balance;
+}
+
+.numbered__text {
+  color: var(--c-text-2);
+}
+
+@media (min-width: 48rem) {
+  .numbered__row {
+    grid-template-columns: 4rem minmax(0, 13rem) minmax(0, 1fr);
+    column-gap: var(--sp-6);
+    align-items: start;
+    padding-block: var(--sp-7);
+  }
+
+  .numbered__num {
+    grid-column: 1;
+  }
+
+  .numbered__title {
+    grid-column: 2;
+  }
+
+  .numbered__text {
+    grid-column: 3;
+    grid-row: 1;
+  }
+}
+
+@media (min-width: 64rem) {
+  .numbered__row {
+    grid-template-columns: 5rem minmax(0, 17rem) minmax(0, 1fr);
+  }
+}

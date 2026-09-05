@@ -55,41 +55,6 @@
   margin-bottom: var(--sp-6);
 }
 
-/* ---------- LISTE DE REPÈRES — .marks ----------
-   Remplace les puces « + » et les pilules de la v1 (§11). Le point
-   reprend le point de station du système. */
-
-.marks {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-3) var(--sp-5);
-}
-
-.marks--stack {
-  flex-direction: column;
-  gap: var(--sp-3);
-}
-
-.marks li {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--sp-3);
-}
-
-.marks li::before {
-  content: "";
-  flex-shrink: 0;
-  width: var(--station);
-  height: var(--station);
-  margin-top: 0.5em;
-  border-radius: 50%;
-  background: var(--line);
-}
-
-.plate--solid .marks li::before {
-  background: var(--plate-line);
-}
-
 /* ---------- FICHE DE DÉTAILS — .specs ----------
    Chaque entrée s'ouvre sur un quart de trait : fraction franche,
    jamais une longueur arbitraire (§5.3). */
@@ -124,6 +89,35 @@
 
 .specs dd {
   max-width: var(--max-text);
+}
+
+/* ---------- TÉMOIGNAGE — .temoignage ----------
+   Bloc court : la plaque sombre suffit, avec sa bordure obligatoire
+   (§3.5.9). Composant partagé — rien n'y est propre à une rubrique. */
+
+.temoignage {
+  display: grid;
+  gap: var(--sp-4);
+  max-width: 44rem;
+  /* Suit le trajet dans la même section : l'écart d'un bloc, pas d'une
+     section entière. */
+  margin-top: var(--sp-6);
+}
+
+.temoignage blockquote {
+  font-size: var(--fs-plate);
+  font-weight: var(--fw-semibold);
+  line-height: var(--lh-plate);
+  letter-spacing: var(--ls-h3);
+  max-width: var(--max-text);
+}
+
+.temoignage figcaption {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  font-size: var(--fs-small);
+  color: var(--c-text-2);
 }
 
 /* ---------- APPEL À L'ACTION — seule .plate--line de la page ---------- */

@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#0E0D0C" />
   <title>Réalisations — Memories Studio, Lausanne</title>
   <meta name="description" content="Études de cas et extraits photo, vidéo et design : des projets textiles qui se portent, réalisés par le studio Memories." />
-  <!-- À décommenter une fois la fonte téléchargée dans /fonts :
-  <link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -34,16 +35,16 @@
           <span class="dot dot--xs dot--3" aria-hidden="true"></span>
           <span>Réalisations</span>
         </a>
-        <a href="atelier.html" class="nav__link nav__link--4">
+        <a href="production.html" class="nav__link nav__link--4">
           <span class="dot dot--xs dot--4" aria-hidden="true"></span>
-          <span>Atelier</span>
+          <span>Production</span>
         </a>
         <a href="contact.html" class="nav__link nav__link--cta">Lancer un projet</a>
         <dl class="nav__foot">
           <dt class="t-label">Atelier</dt>
           <dd>Lausanne, Suisse</dd>
           <dt class="t-label">Production</dt>
-          <dd>Lausanne &amp; Portugal</dd>
+          <dd>Lausanne &amp; usines partenaires</dd>
         </dl>
       </nav>
       <button class="nav__burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
@@ -64,21 +65,60 @@
         </div>
         <p class="t-lead">Des projets qui se&nbsp;portent.</p>
         <hr class="rule rule--bold page-head__rule reveal" />
+        <dl class="meta-bar">
+          <div>
+            <dt class="t-label">Techniques</dt>
+            <dd class="meta-bar__v">Sérigraphie, broderie, marquages</dd>
+          </div>
+          <div>
+            <dt class="t-label">Cas d'école</dt>
+            <dd class="meta-bar__v">Deux, détaillés de bout en bout</dd>
+          </div>
+          <div>
+            <dt class="t-label">Portée</dt>
+            <dd class="meta-bar__v">Design, production, contenu</dd>
+          </div>
+          <div>
+            <dt class="t-label">Terrain</dt>
+            <dd class="meta-bar__v">Lausanne &amp; Suisse romande</dd>
+          </div>
+        </dl>
       </div>
     </header>
 
     <!-- ============ CAS D'ÉCOLE — 01 ============ -->
-    <article class="case section" aria-labelledby="case1-title">
+    <article class="case section" id="case-colorbox" aria-labelledby="case1-title">
       <div class="wrap">
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Cas d'école — 01</p>
+            <p class="t-label head__count">01 / 03</p>
+          </div>
+        </div>
         <div class="case__grid">
           <figure class="figure case__media reveal">
             <img src="assets/case-colorbox.jpg" alt="Veste en denim peinte à la main, portée dans le shop à Lausanne" width="1280" height="1600" loading="lazy" />
           </figure>
           <div class="case__content reveal">
-            <div class="case__id">
-              <p class="t-label">Cas d'école — 01</p>
-              <h2 class="t-h2" id="case1-title">Color&nbsp;Box</h2>
-            </div>
+            <h2 class="t-h2" id="case1-title">Color&nbsp;Box</h2>
+            <dl class="meta-bar meta-bar--compact case__credits">
+              <div>
+                <dt class="t-label">Client</dt>
+                <dd class="meta-bar__v">Color Box, atelier créatif</dd>
+              </div>
+              <div>
+                <dt class="t-label">Lieu</dt>
+                <dd class="meta-bar__v">Lausanne, Suisse</dd>
+              </div>
+              <div>
+                <dt class="t-label">Prestations</dt>
+                <dd class="meta-bar__v">Design, production, vidéo</dd>
+              </div>
+              <div>
+                <dt class="t-label">Production</dt>
+                <dd class="meta-bar__v">Collection capsule</dd>
+              </div>
+            </dl>
             <dl class="specs">
               <div class="specs__row">
                 <dt>Le brief</dt>
@@ -99,17 +139,38 @@
     </article>
 
     <!-- ============ CAS D'ÉCOLE — 02 ============ -->
-    <article class="case section" aria-labelledby="case2-title">
+    <article class="case section" id="case-event" aria-labelledby="case2-title">
       <div class="wrap">
-        <div class="case__grid">
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Cas d'école — 02</p>
+            <p class="t-label head__count">02 / 03</p>
+          </div>
+        </div>
+        <div class="case__grid case__grid--flip">
           <figure class="figure case__media reveal">
             <img src="assets/case-merch-event.jpg" alt="T-shirts sérigraphiés portés lors d'un événement" width="1280" height="1600" loading="lazy" />
           </figure>
           <div class="case__content reveal">
-            <div class="case__id">
-              <p class="t-label">Cas d'école — 02</p>
-              <h2 class="t-h2" id="case2-title">Merch d'événement</h2>
-            </div>
+            <h2 class="t-h2" id="case2-title">Merch d'événement</h2>
+            <dl class="meta-bar meta-bar--compact case__credits">
+              <div>
+                <dt class="t-label">Client</dt>
+                <dd class="meta-bar__v">Événement culturel</dd>
+              </div>
+              <div>
+                <dt class="t-label">Lieu</dt>
+                <dd class="meta-bar__v">Suisse romande</dd>
+              </div>
+              <div>
+                <dt class="t-label">Prestations</dt>
+                <dd class="meta-bar__v">Sourcing, design, sérigraphie</dd>
+              </div>
+              <div>
+                <dt class="t-label">Production</dt>
+                <dd class="meta-bar__v">Petite série, atelier de Lausanne</dd>
+              </div>
+            </dl>
             <dl class="specs">
               <div class="specs__row">
                 <dt>Le brief</dt>
@@ -132,15 +193,34 @@
     <!-- ============ GALERIE ============ -->
     <section class="section" aria-labelledby="galerie-title">
       <div class="wrap">
-        <div class="head">
-          <p class="t-label">Photo, vidéo, design</p>
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Photo, vidéo, design</p>
+            <p class="t-label head__count">03 / 03</p>
+          </div>
           <h2 class="t-h2" id="galerie-title">Extraits de production.</h2>
         </div>
         <div class="gallery reveal">
-          <img src="assets/gallery-live.jpg" alt="Performance live en noir et blanc" width="899" height="1600" loading="lazy" />
-          <img src="assets/gallery-shooting.jpg" alt="Portrait streetwear en extérieur, bonnets colorés" width="900" height="1600" loading="lazy" />
-          <img src="assets/gallery-design.jpg" alt="Logo sérigraphié orange sur papier kraft" width="1440" height="1440" loading="lazy" />
-          <img src="assets/gallery-lookbook.jpg" alt="Deux membres de la communauté posant en extérieur" width="1400" height="1400" loading="lazy" />
+          <figure class="gallery__item">
+            <img src="assets/gallery-live.jpg" alt="Performance live en noir et blanc" width="899" height="1600" loading="lazy" />
+            <figcaption><span class="gallery__num">01</span>Captation live — contenu de lancement</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/gallery-shooting.jpg" alt="Portrait streetwear en extérieur, bonnets colorés" width="900" height="1600" loading="lazy" />
+            <figcaption><span class="gallery__num">02</span>Shooting lookbook — collection capsule</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/packshot-hoodie.jpg" alt="Hoodie zippé noir imprimé de mains sérigraphiées, vu de face" width="360" height="480" loading="lazy" />
+            <figcaption><span class="gallery__num">03</span>Packshot — hoodie zippé, sérigraphie main</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/gallery-design.jpg" alt="Logo sérigraphié orange sur papier kraft" width="1440" height="1440" loading="lazy" />
+            <figcaption><span class="gallery__num">04</span>Sérigraphie — tirage d'essai, Lausanne</figcaption>
+          </figure>
+          <figure class="gallery__item">
+            <img src="assets/gallery-lookbook.jpg" alt="Deux membres de la communauté posant en extérieur" width="1400" height="1400" loading="lazy" />
+            <figcaption><span class="gallery__num">05</span>Portraits communauté — Memories Store</figcaption>
+          </figure>
         </div>
       </div>
     </section>
@@ -149,7 +229,7 @@
     <section class="section cta" aria-labelledby="cta-title">
       <div class="wrap">
         <div class="plate plate--line cta__plate reveal">
-          <p class="t-label">Prochain arrêt</p>
+          <p class="t-label">La suite</p>
           <h2 class="t-h2" id="cta-title">Un projet qui se&nbsp;porte&nbsp;?</h2>
           <p class="cta__text">Racontez-nous le vôtre — estimation claire sous 48&nbsp;h.</p>
           <div class="cta__actions">
@@ -169,14 +249,6 @@
       <p class="footer__logo">
         <img class="footer__logo-mark" src="assets/logo/memories-prod.svg" alt="Memories Prod." width="291" height="28" />
       </p>
-      <nav class="footer__legend" aria-label="Les cinq lignes du réseau">
-        <a href="studio.html" class="footer__line"><span class="dot dot--xs dot--1" aria-hidden="true"></span>Studio</a>
-        <a href="services.html" class="footer__line"><span class="dot dot--xs dot--2" aria-hidden="true"></span>Services</a>
-        <a href="realisations.html" class="footer__line"><span class="dot dot--xs dot--3" aria-hidden="true"></span>Réalisations</a>
-        <a href="atelier.html" class="footer__line"><span class="dot dot--xs dot--4" aria-hidden="true"></span>Atelier</a>
-        <a href="contact.html" class="footer__line"><span class="dot dot--xs dot--5" aria-hidden="true"></span>Contact</a>
-      </nav>
-      <p class="footer__meta t-small">Atelier — Lausanne, Suisse · Production — Lausanne &amp; Portugal</p>
       <p class="footer__copy t-small">© 2026 Memories Store. Tous droits réservés.</p>
     </div>
   </footer>

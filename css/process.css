@@ -4,14 +4,23 @@
    que la ligne des métiers, à une autre échelle (§10.3).
    ============================================================ */
 
+/* Sur 390px, 32px de marge de chaque côté volaient 16 caractères à la
+   colonne de lecture : la plaque se resserre d'un cran sur petit écran. */
 .stops {
-  padding: var(--sp-6);
+  padding: var(--sp-5);
 }
 
+@media (min-width: 30rem) {
+  .stops {
+    padding: var(--sp-6);
+  }
+}
+
+/* L'en-tête de section vit hors de la plaque : la liste ouvre donc
+   directement le bloc. */
 .stops__list {
   display: grid;
   gap: var(--sp-5);
-  margin-top: var(--sp-5);
 }
 
 /* Voir services.css : un item de liste qui porte une mise en page n'est pas

@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#0E0D0C" />
   <title>Le Studio — Memories Studio, Lausanne</title>
   <meta name="description" content="Au-delà du logo sur un t-shirt : le positionnement du studio Memories, né au cœur de Memories Store à Lausanne." />
-  <!-- À décommenter une fois la fonte téléchargée dans /fonts :
-  <link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -34,16 +35,16 @@
           <span class="dot dot--xs dot--3" aria-hidden="true"></span>
           <span>Réalisations</span>
         </a>
-        <a href="atelier.html" class="nav__link nav__link--4">
+        <a href="production.html" class="nav__link nav__link--4">
           <span class="dot dot--xs dot--4" aria-hidden="true"></span>
-          <span>Atelier</span>
+          <span>Production</span>
         </a>
         <a href="contact.html" class="nav__link nav__link--cta">Lancer un projet</a>
         <dl class="nav__foot">
           <dt class="t-label">Atelier</dt>
           <dd>Lausanne, Suisse</dd>
           <dt class="t-label">Production</dt>
-          <dd>Lausanne &amp; Portugal</dd>
+          <dd>Lausanne &amp; usines partenaires</dd>
         </dl>
       </nav>
       <button class="nav__burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
@@ -64,15 +65,38 @@
         </div>
         <p class="t-lead">Au-delà du logo sur un&nbsp;t-shirt.</p>
         <hr class="rule rule--bold page-head__rule reveal" />
+        <dl class="meta-bar">
+          <div>
+            <dt class="t-label">Basé à</dt>
+            <dd class="meta-bar__v">Lausanne, Suisse</dd>
+          </div>
+          <div>
+            <dt class="t-label">Terrain</dt>
+            <dd class="meta-bar__v">Memories Store, Lausanne</dd>
+          </div>
+          <div>
+            <dt class="t-label">Clients</dt>
+            <dd class="meta-bar__v">PME, marques, collectifs, événements</dd>
+          </div>
+          <div>
+            <dt class="t-label">Réponse</dt>
+            <dd class="meta-bar__v">Estimation sous 48&nbsp;h</dd>
+          </div>
+        </dl>
       </div>
     </header>
 
     <!-- ============ RÉCIT ============ -->
     <section class="section manifesto" aria-labelledby="recit-title">
       <div class="wrap">
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Ce que nous faisons</p>
+            <p class="t-label head__count">01 / 03</p>
+          </div>
+        </div>
         <div class="manifesto__grid">
           <div class="plate plate--solid manifesto__plate reveal">
-            <p class="t-label">Ce que nous faisons</p>
             <h2 class="t-h3" id="recit-title">Produire un vêtement, c'est facile.</h2>
             <div class="prose">
             <p>
@@ -99,47 +123,56 @@
     </section>
 
     <!-- ============ CONVICTIONS ============ -->
-    <section class="section convictions" aria-labelledby="convictions-title">
+    <section class="section" aria-labelledby="convictions-title">
       <div class="wrap">
-        <div class="head">
-          <p class="t-label">Ce qui nous guide</p>
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Ce qui nous guide</p>
+            <p class="t-label head__count">02 / 03</p>
+          </div>
           <h2 class="t-h2" id="convictions-title">Trois convictions, aucune concession.</h2>
         </div>
-        <div class="convictions__grid">
-          <article class="conviction reveal">
-            <p class="t-label t-label--line">01</p>
-            <h3 class="t-h3">Le vêtement est un média</h3>
-            <p>
+        <ol class="numbered reveal">
+          <li class="numbered__row">
+            <p class="t-label numbered__num">01</p>
+            <h3 class="numbered__title">Le vêtement est un média</h3>
+            <p class="numbered__text">
               Une pièce portée au quotidien parle pour vous, partout où elle passe.
               Chaque détail — coupe, matière, finition — participe au message
               que votre marque envoie.
             </p>
-          </article>
-          <article class="conviction reveal">
-            <p class="t-label t-label--line">02</p>
-            <h3 class="t-h3">La qualité comme signature</h3>
-            <p>
+          </li>
+          <li class="numbered__row">
+            <p class="t-label numbered__num">02</p>
+            <h3 class="numbered__title">La qualité comme signature</h3>
+            <p class="numbered__text">
               Une pièce qui se déforme au troisième lavage dessert votre image.
               Nous concevons des vêtements pensés pour durer, avec une confection
               suisse et européenne irréprochable.
             </p>
-          </article>
-          <article class="conviction reveal">
-            <p class="t-label t-label--line">03</p>
-            <h3 class="t-h3">Le sur-mesure, vraiment</h3>
-            <p>
+          </li>
+          <li class="numbered__row">
+            <p class="t-label numbered__num">03</p>
+            <h3 class="numbered__title">Le sur&#8209;mesure, vraiment</h3>
+            <p class="numbered__text">
               Pas de catalogue imposé ni de solution toute faite : chaque projet
               part de votre identité et de votre communauté, de la direction
               artistique à la production finale.
             </p>
-          </article>
-        </div>
+          </li>
+        </ol>
       </div>
     </section>
 
     <!-- ============ RACINES ============ -->
     <section class="section racines" aria-labelledby="racines-title">
       <div class="wrap">
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Nos racines</p>
+            <p class="t-label head__count">03 / 03</p>
+          </div>
+        </div>
         <div class="racines__grid">
           <figure class="figure racines__media reveal">
             <img src="assets/gallery-shop.jpg" alt="Intérieur de Memories Store à Lausanne" width="1600" height="1142" loading="lazy" />
@@ -148,7 +181,6 @@
             </figcaption>
           </figure>
           <div class="racines__content reveal">
-            <p class="t-label">Nos racines</p>
             <h2 class="t-h2" id="racines-title">Né au cœur de Memories&nbsp;Store.</h2>
             <p>
               Le studio est né derrière le comptoir de Memories Store, à Lausanne.
@@ -159,24 +191,28 @@
             </p>
           </div>
         </div>
-        <div class="plate racines__meta reveal">
+        <dl class="stats racines__stats reveal">
           <div>
-            <p class="t-label">Focus</p>
-            <ul class="marks">
-              <li>Design</li>
-              <li>Production</li>
-              <li>Communication</li>
-            </ul>
+            <dt class="t-label">Métiers</dt>
+            <dd class="stat__value">Trois</dd>
+            <dd class="stat__note">Design, production, communication</dd>
           </div>
           <div>
-            <p class="t-label">Impact</p>
-            <ul class="marks marks--stack">
-              <li>Une nouvelle rentrée financière pour votre projet</li>
-              <li>Une image que votre communauté porte au quotidien</li>
-              <li>Estimation claire sous 48&nbsp;h</li>
-            </ul>
+            <dt class="t-label">Atelier</dt>
+            <dd class="stat__value">Lausanne</dd>
+            <dd class="stat__note">Plus un réseau d'usines partenaires</dd>
           </div>
-        </div>
+          <div>
+            <dt class="t-label">Estimation</dt>
+            <dd class="stat__value">48 h</dd>
+            <dd class="stat__note">Après réception de votre brief</dd>
+          </div>
+          <div>
+            <dt class="t-label">Séries</dt>
+            <dd class="stat__value">Sur-mesure</dd>
+            <dd class="stat__note">De la petite série au grand volume</dd>
+          </div>
+        </dl>
       </div>
     </section>
 
@@ -184,7 +220,7 @@
     <section class="section cta" aria-labelledby="cta-title">
       <div class="wrap">
         <div class="plate plate--line cta__plate reveal">
-          <p class="t-label">Prochain arrêt</p>
+          <p class="t-label">La suite</p>
           <h2 class="t-h2" id="cta-title">Une idée en&nbsp;tête&nbsp;?</h2>
           <p class="cta__text">Racontez-nous votre projet — estimation claire sous 48&nbsp;h.</p>
           <div class="cta__actions">
@@ -204,14 +240,6 @@
       <p class="footer__logo">
         <img class="footer__logo-mark" src="assets/logo/memories-prod.svg" alt="Memories Prod." width="291" height="28" />
       </p>
-      <nav class="footer__legend" aria-label="Les cinq lignes du réseau">
-        <a href="studio.html" class="footer__line"><span class="dot dot--xs dot--1" aria-hidden="true"></span>Studio</a>
-        <a href="services.html" class="footer__line"><span class="dot dot--xs dot--2" aria-hidden="true"></span>Services</a>
-        <a href="realisations.html" class="footer__line"><span class="dot dot--xs dot--3" aria-hidden="true"></span>Réalisations</a>
-        <a href="atelier.html" class="footer__line"><span class="dot dot--xs dot--4" aria-hidden="true"></span>Atelier</a>
-        <a href="contact.html" class="footer__line"><span class="dot dot--xs dot--5" aria-hidden="true"></span>Contact</a>
-      </nav>
-      <p class="footer__meta t-small">Atelier — Lausanne, Suisse · Production — Lausanne &amp; Portugal</p>
       <p class="footer__copy t-small">© 2026 Memories Store. Tous droits réservés.</p>
     </div>
   </footer>

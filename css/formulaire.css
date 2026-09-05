@@ -12,8 +12,7 @@
   gap: var(--sp-2);
 }
 
-.field label,
-.field__label {
+.field label {
   font-size: 1rem;
   font-weight: var(--fw-semibold);
   color: var(--c-ink);
@@ -61,28 +60,6 @@
   background: var(--c-ink);
 }
 
-.choices {
-  display: grid;
-  gap: var(--sp-2);
-}
-
-.choice {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-3);
-  min-height: var(--dot-tap);
-  font-size: 1rem;
-  font-weight: var(--fw-regular);
-  cursor: pointer;
-}
-
-.choice input {
-  flex-shrink: 0;
-  width: 22px;
-  height: 22px;
-  accent-color: var(--c-ink);
-}
-
 /* Fichier : l'input natif reste focusable, l'étiquette porte
    l'apparence et reçoit l'anneau de focus. */
 .field > input[type="file"] {
@@ -98,8 +75,11 @@
   cursor: pointer;
 }
 
+/* Le dépôt de fichier se présente comme un bouton, pas comme un champ :
+   étiré sur toute la largeur, il se confondrait avec une zone de saisie. */
 .field__file-hint {
   display: inline-flex;
+  justify-self: start;
   align-items: center;
   gap: var(--sp-2);
   min-height: var(--dot-tap);
@@ -149,16 +129,4 @@
   background: var(--c-ink);
   color: var(--line-1);
   font-weight: var(--fw-semibold);
-}
-
-@media (min-width: 30rem) {
-  .brief-form__fields--pair {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (min-width: 48rem) {
-  .brief-form {
-    padding: var(--sp-8);
-  }
 }

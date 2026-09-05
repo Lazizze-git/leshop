@@ -1,26 +1,26 @@
 /* ============================================================
-   FAQ — le texte le plus long du site : plaque de lecture
-   obligatoire, jamais le fond noir (§10.3, §5.2).
+   FAQ — posée sur le noir, structurée au filet capillaire.
+   La page porte déjà quatre aplats de rubrique (trois métiers,
+   le trajet, l'appel à l'action) : un cinquième aurait noyé la
+   couleur. Les réponses tenant en deux ou trois lignes, elles
+   ne relèvent pas de la lecture longue que §5.2 renvoie sur la
+   plaque de lecture. Même vocabulaire que .index : filet en
+   ouverture de rangée, intitulé en demi-gras, réponse en retrait.
    ============================================================ */
 
 .faq {
-  padding: var(--sp-6);
   /* Permet l'animation de hauteur du panneau natif, là où le
      navigateur la prend en charge. Propriété héritée : elle
      reste confinée à la FAQ. */
   interpolate-size: allow-keywords;
 }
 
-.faq__list {
-  margin-top: var(--sp-5);
+.faq__item {
+  border-top: var(--border-structure) solid var(--c-hairline);
 }
 
-.faq__item::before {
-  content: "";
-  display: block;
-  height: var(--rule-thin);
-  border-radius: var(--rule-thin-r);
-  background: var(--plate-line);
+.faq__item:last-child {
+  border-bottom: var(--border-structure) solid var(--c-hairline);
 }
 
 .faq__q {
@@ -29,17 +29,23 @@
   justify-content: space-between;
   gap: var(--sp-4);
   min-height: var(--dot-tap);
-  padding-block: var(--sp-4);
-  font-size: 1.125rem;
+  padding-block: var(--sp-5);
+  font-size: var(--fs-plate);
   font-weight: var(--fw-semibold);
-  line-height: 1.3;
-  letter-spacing: -0.01em;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
   cursor: pointer;
   list-style: none;
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 .faq__q::-webkit-details-marker {
   display: none;
+}
+
+.faq__q:hover,
+.faq__item[open] .faq__q {
+  color: var(--line);
 }
 
 /* Signe « plus » qui bascule en croix. Traits de 3px : jamais
@@ -77,14 +83,16 @@
   transform: rotate(135deg);
 }
 
+/* La réponse s'aligne sous l'intitulé et n'occupe jamais toute la
+   largeur : une ligne de 60ch reste le plafond de lecture (§9.1). */
 .faq__a {
   padding-bottom: var(--sp-5);
-  font-size: 1rem;
+  color: var(--c-text-2);
 }
 
 @media (min-width: 48rem) {
-  .faq {
-    padding: var(--sp-8);
+  .faq__a {
+    padding-right: 20%;
   }
 }
 

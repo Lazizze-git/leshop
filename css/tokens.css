@@ -16,6 +16,7 @@
   --c-text-2: #a9a296;       /* texte secondaire     —  7.67:1 sur bg   (AAA)  */
   --c-rule: #6b655a;         /* filets, bordures     —  3.36:1, jamais du texte */
   --c-rule-soft: #2a2724;    /* filet décoratif      —  1.31:1, ne sépare rien  */
+  --c-hairline: #3a3631;     /* filet capillaire     —  1.58:1, structure une liste */
   --c-paper: #f4f1ea;        /* plaque de lecture    — 17.21:1 sur bg   (AAA)  */
   --c-paper-2: #eae5da;      /* fond de champ sur plaque claire                */
   --c-field-border: #7b7669; /* bordure de champ     —  3.61:1 sur paper-2     */

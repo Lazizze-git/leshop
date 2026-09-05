@@ -8,8 +8,7 @@
    Référence : DIRECTION-ARTISTIQUE.md
    ============================================================ */
 
-/* Fonte auto-hébergée — fichier généré par tools/fetch-archivo.py */
-@import url("archivo.css");
+/* Fonte servie par Google Fonts — voir le <head> de chaque page. */
 
 @import url("reset.css");
 @import url("tokens.css");
@@ -26,14 +25,19 @@
 @import url("accueil.css");
 @import url("accueil-grille.css");       /* 2/2 de accueil.css       */
 @import url("page-shared.css");
+@import url("editorial.css");
+@import url("index-liste.css"); /* 2/3 de editorial.css     */
+@import url("rubrique.css");     /* 3/3 de editorial.css     */
 @import url("studio.css");
 @import url("services.css");
+@import url("offre.css");      /* 2/2 de services.css      */
 @import url("process.css");
 @import url("faq.css");
 @import url("projets.css");
-@import url("atelier.css");
+@import url("production.css");
 @import url("contact.css");
-@import url("formulaire.css"); /* 2/2 de contact.css       */
+@import url("formulaire.css"); /* 2/3 de contact.css       */
+@import url("brief-form.css"); /* 3/3 de contact.css       */
 @import url("manifesto.css");
 @import url("outro.css");
 @import url("footer.css");

@@ -5,14 +5,24 @@
    ============================================================ */
 
 /* ---------- CAS D'ÉCOLE — modèle unique ----------
-   Tous les cas ont exactement la même forme : la photo à gauche, le
-   numéro, le titre et les trois specs à droite, le tout posé sur le
-   noir. C'est la logique d'un réseau : toutes les stations se
+   Tous les cas ont exactement la même forme : la photo d'un côté, le
+   titre, le cartouche de crédits et les trois specs de l'autre, le tout
+   posé sur le noir. C'est la logique d'un réseau : toutes les stations se
    ressemblent, c'est ce qui les rend lisibles. Aucun aplat de couleur —
    la ligne 3 est signalée par la pastille, la barre de rubrique et les
    filets au-dessus de chaque spec.
 
+   Un cas sur deux inverse ses colonnes (.case__grid--flip) : sans ça, la
+   suite des cas se lit comme un catalogue à gouttière unique.
+
    Ajouter un cas = dupliquer le bloc <article class="case section">. */
+
+/* Chaque cas garde son `id` : il reste adressable de l'extérieur (lien
+   direct vers un projet). La barre de navigation étant fixe, sans marge de
+   défilement un tel lien masquerait l'en-tête du cas visé. */
+.case {
+  scroll-margin-top: 72px;
+}
 
 .case__grid {
   display: grid;
@@ -28,42 +38,108 @@
 
 .case__content {
   display: grid;
-  gap: var(--sp-5);
+  gap: var(--sp-6);
   align-content: center;
 }
 
-.case__id {
-  display: grid;
-  gap: var(--sp-3);
+/* Le cartouche ferme le titre, il ne s'en détache pas : son filet
+   supérieur joue le rôle du blanc qu'on lui retire. */
+.case__credits {
+  margin-top: 0;
 }
 
 @media (min-width: 48rem) {
+  .case {
+    scroll-margin-top: 96px;
+  }
+
   .case__grid {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
     align-items: center;
     gap: var(--sp-7);
   }
+
+  .case__grid--flip .case__media {
+    order: 2;
+  }
 }
 
 /* ---------- GALERIE ----------
-   Grille serrée, un seul ratio, aucun survol coloré, aucun
-   zoom : les photos ne bougent jamais (§8.3, §10.4). */
+   Aucun survol coloré, aucun zoom : les photos ne bougent jamais
+   (§8.3, §10.4). Chaque vignette porte son numéro et sa légende —
+   une image sans légende n'est qu'un remplissage.
+
+   Cinq vignettes ne se rangent proprement ni en quatre colonnes ni
+   en cinq. La grille en compte donc six : trois portraits de deux
+   colonnes sur la première rangée, deux paysages de trois colonnes
+   sur la seconde. Aucune rangée bancale, et un rythme de planche
+   contact plutôt qu'un alignement de timbres.
+
+   Ajouter une sixième vignette = lui donner `span 2` et rétablir
+   `span 2` sur les deux dernières. */
 
 .gallery {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
-  gap: var(--sp-2);
+  gap: var(--sp-5) var(--sp-2);
 }
 
-.gallery img {
+.gallery__item {
+  display: grid;
+  gap: var(--sp-3);
+  align-content: start;
+}
+
+.gallery__item img {
   width: 100%;
-  height: 100%;
+  height: auto;
   aspect-ratio: 4 / 5;
   object-fit: cover;
 }
 
+/* Sur deux colonnes, la cinquième vignette occuperait une demi-rangée :
+   elle prend la largeur entière et passe en paysage. */
+.gallery__item:last-child {
+  grid-column: 1 / -1;
+}
+
+.gallery__item:last-child img {
+  aspect-ratio: 3 / 2;
+}
+
+.gallery__item figcaption {
+  display: grid;
+  grid-template-columns: 2rem minmax(0, 1fr);
+  gap: var(--sp-2);
+  font-size: var(--fs-small);
+  line-height: 1.4;
+  color: var(--c-text-2);
+}
+
+.gallery__num {
+  font-size: var(--fs-label);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-label);
+  color: var(--line);
+}
+
 @media (min-width: 48rem) {
   .gallery {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(6, 1fr);
+    gap: var(--sp-6) var(--sp-3);
+  }
+
+  .gallery__item {
+    grid-column: span 2;
+  }
+
+  .gallery__item:nth-child(4),
+  .gallery__item:nth-child(5) {
+    grid-column: span 3;
+  }
+
+  .gallery__item:nth-child(4) img,
+  .gallery__item:nth-child(5) img {
+    aspect-ratio: 3 / 2;
   }
 }

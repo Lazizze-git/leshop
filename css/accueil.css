@@ -29,6 +29,9 @@
 .cell {
   display: flex;
   flex-direction: column;
+  /* La case se déclare conteneur : son titre pourra se dimensionner sur
+     SA largeur, et non sur celle de la fenêtre. Voir .cell__title. */
+  container-type: inline-size;
   min-height: 140px;
   padding: var(--sp-4);
   background: var(--c-bg);
@@ -44,16 +47,10 @@
   margin-top: auto;
 }
 
-.cell__label {
-  font-size: var(--fs-label);
-  font-weight: var(--fw-semibold);
-  letter-spacing: var(--ls-label);
-  text-transform: uppercase;
-  color: var(--c-text-2);
-  transition: color var(--dur-base) var(--ease-out);
-}
-
-/* Le mot remplit sa case via l'axe de chasse d'Archivo (§6.3). */
+/* Le nom de la rubrique, en grand. C'est lui qu'on cherche quand on
+   navigue — pas le slogan. L'inverse était en place : la phrase en gros,
+   le nom en micro-typo au-dessus. Aucune tuile de la largeur d'un pouce
+   ne porte une phrase : elle la coupe. */
 .cell__title {
   font-size: var(--fs-h3);
   font-weight: var(--fw-bold);
@@ -61,17 +58,35 @@
   letter-spacing: var(--ls-h3);
   text-transform: uppercase;
   font-stretch: 88%;
-  max-width: 16ch;
-  hyphens: auto;
-  hyphenate-limit-chars: 12 6 4;
+  hyphens: none;
   overflow-wrap: break-word;
 }
 
-.cell__foot {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--sp-3);
+/* Le corps du titre suit la largeur de sa propre case (`cqw`), pas celle
+   de la fenêtre : une case peut être large ou étroite à largeur de
+   fenêtre identique, selon le nombre de colonnes et selon qu'elle en
+   occupe une ou deux. Les points de rupture devinaient cette largeur et
+   se trompaient. Repli : l'échelle fixe ci-dessus. */
+@supports (container-type: inline-size) {
+  .cell__title {
+    font-size: clamp(1rem, 12cqw, var(--fs-h2));
+  }
+
+  /* La case large porte le mot le plus long du lot (« Réalisations ») :
+     à chasse égale il lui faut un coefficient plus bas, sans quoi il
+     déborde là où « Studio » aurait encore de la marge. */
+  .cell--wide .cell__title {
+    font-size: clamp(1.25rem, 10.5cqw, var(--fs-h2));
+  }
+}
+
+/* La phrase passe en second rang, sous le nom. Elle explique, elle ne
+   nomme pas. */
+.cell__sub {
+  font-size: var(--fs-small);
+  line-height: 1.35;
+  color: var(--c-text-2);
+  transition: color var(--dur-base) var(--ease-out);
 }
 
 /* ---------- VARIANTES DE VALEUR ---------- */
@@ -82,9 +97,9 @@
   color: var(--c-ink);
 }
 
-.cell--line .cell__label {
+.cell--line .cell__sub {
   color: var(--c-ink);
-  /* 78 % est le plancher : à 68 %, le libellé tombait à 3,98:1 sur le
+  /* 78 % est le plancher : à 68 %, la phrase tombait à 3,98:1 sur le
      rouge et le bleu, sous le seuil AA. */
   opacity: 0.78;
 }

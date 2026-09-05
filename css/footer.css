@@ -1,6 +1,10 @@
 /* ============================================================
-   PIED DE PAGE — la légende du réseau, rappelée en bas de
-   chaque page. Référence : DIRECTION-ARTISTIQUE.md §10.7
+   PIED DE PAGE — réduit au strict nécessaire : le lockup et la
+   mention légale. La légende des cinq lignes et la mention des
+   lieux de production en ont été retirées (demande client) :
+   la navigation vit dans la barre du haut et dans les renvois
+   de fin de rubrique, elle n'avait pas à être rappelée ici.
+   Référence : DIRECTION-ARTISTIQUE.md §10.7
    ============================================================ */
 
 .footer {
@@ -32,27 +36,8 @@
   width: auto;
 }
 
-.footer__legend {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--sp-2) var(--sp-5);
-}
-
-.footer__line {
-  display: flex;
-  align-items: center;
-  gap: var(--sp-2);
-  min-height: var(--dot-tap);
-  font-size: var(--fs-small);
-  color: var(--c-text);
-}
-
-.footer__line:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 2px;
-  text-underline-offset: 4px;
-}
-
+/* Deux blocs seulement : le lockup à gauche, la mention à droite,
+   sur une seule ligne dès que la largeur le permet. */
 @media (min-width: 48rem) {
   .footer__inner {
     grid-template-columns: auto 1fr;
@@ -60,11 +45,11 @@
     column-gap: var(--sp-6);
   }
 
-  .footer__legend {
-    justify-content: flex-end;
-  }
-
+  /* Le plafond de 60ch hérité de base.css vise le texte courant : ici il
+     bornait la boîte de la mention, et l'alignement à droite se faisait
+     à l'intérieur de cette boîte au lieu du bord de la colonne. */
   .footer__copy {
+    max-width: none;
     text-align: right;
   }
 }

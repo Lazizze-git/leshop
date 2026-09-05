@@ -1,9 +1,14 @@
 /* ============================================================
-   PAGE 4 — ATELIER (ligne magenta)
-   Lausanne × Portugal : deux terminus d'une même ligne. C'est
-   la page la plus proche de la carte de 1972 — trait coloré sur
+   PAGE 4 — PRODUCTION (ligne magenta)
+   Le trajet d'une pièce, de l'atelier à la livraison. C'est la
+   page la plus proche de la carte de 1972 — trait coloré sur
    noir, labels clairs. Seul composant du site qui change
    d'orientation entre mobile et desktop (§10.5).
+
+   Les classes gardent le nom `terminus` : ce sont bien les deux
+   bouts de la ligne, même si le concept est passé d'une
+   géographie (Lausanne × Portugal) à une échelle (l'atelier ×
+   le réseau d'usines).
    ============================================================ */
 
 .ligne {
@@ -108,9 +113,12 @@
   gap: var(--sp-5);
 }
 
+/* Plaque sombre bordée, pas d'aplat : la page porte déjà l'aplat du
+   fondateur et celui de l'appel à l'action. Trois de plus auraient noyé
+   la couleur de la ligne au lieu de la signaler (§3.5). */
 .terminus__plate {
   display: grid;
-  gap: var(--sp-3);
+  gap: var(--sp-4);
   align-content: start;
   padding: var(--sp-6);
 }
@@ -119,6 +127,12 @@
   display: flex;
   align-items: center;
   gap: var(--sp-3);
+}
+
+/* La liste des capacités ferme la plaque : son filet supérieur suffit à
+   la détacher du descriptif. */
+.terminus__index {
+  margin-top: var(--sp-2);
 }
 
 /* Bande de matière : en 1:1 pleine largeur la photo faisait 1104px de haut
@@ -135,6 +149,8 @@
 }
 
 @media (min-width: 48rem) {
+  /* Les deux terminus s'alignent en hauteur : ce sont les deux bouts
+     d'une même ligne, pas deux fiches indépendantes. */
   .terminus__grid {
     grid-template-columns: repeat(2, 1fr);
     gap: var(--sp-5);

@@ -157,6 +157,3 @@ a:hover .arrow--45 { transform: rotate(-45deg) translateX(4px); }
   color: var(--c-ink);
 }
 
-.btn--full {
-  width: 100%;
-}

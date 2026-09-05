@@ -6,8 +6,9 @@
   <meta name="theme-color" content="#0E0D0C" />
   <title>Contact &amp; Devis — Memories Studio, Lausanne</title>
   <meta name="description" content="Racontez-nous votre projet textile : devis sur-mesure et estimation claire sous 48h par le studio Memories à Lausanne." />
-  <!-- À décommenter une fois la fonte téléchargée dans /fonts :
-  <link rel="preload" href="fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin /> -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..700&display=swap" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="apple-touch-icon.png" />
   <link rel="stylesheet" href="css/styles.css" />
@@ -34,16 +35,16 @@
           <span class="dot dot--xs dot--3" aria-hidden="true"></span>
           <span>Réalisations</span>
         </a>
-        <a href="atelier.html" class="nav__link nav__link--4">
+        <a href="production.html" class="nav__link nav__link--4">
           <span class="dot dot--xs dot--4" aria-hidden="true"></span>
-          <span>Atelier</span>
+          <span>Production</span>
         </a>
         <a href="contact.html" class="nav__link nav__link--cta" aria-current="page">Lancer un projet</a>
         <dl class="nav__foot">
           <dt class="t-label">Atelier</dt>
           <dd>Lausanne, Suisse</dd>
           <dt class="t-label">Production</dt>
-          <dd>Lausanne &amp; Portugal</dd>
+          <dd>Lausanne &amp; usines partenaires</dd>
         </dl>
       </nav>
       <button class="nav__burger" id="nav-burger" aria-label="Ouvrir le menu" aria-expanded="false" aria-controls="nav-links">
@@ -64,122 +65,187 @@
         </div>
         <p class="t-lead">Investir dans votre&nbsp;image.</p>
         <hr class="rule rule--bold page-head__rule reveal" />
+        <dl class="meta-bar">
+          <div>
+            <dt class="t-label">Production</dt>
+            <dd class="meta-bar__v">Lausanne &amp; usines partenaires</dd>
+          </div>
+          <div>
+            <dt class="t-label">Atelier</dt>
+            <dd class="meta-bar__v">Lausanne, Suisse</dd>
+          </div>
+          <div>
+            <dt class="t-label">Réponse</dt>
+            <dd class="meta-bar__v">Estimation claire sous 48&nbsp;h</dd>
+          </div>
+          <div>
+            <dt class="t-label">Devis</dt>
+            <dd class="meta-bar__v">Sur-mesure, sans engagement</dd>
+          </div>
+        </dl>
       </div>
     </header>
 
     <section class="section" aria-labelledby="brief-title">
       <div class="wrap">
 
+        <div class="head head--counted">
+          <div class="head__top">
+            <p class="t-label">Votre brief</p>
+            <p class="t-label head__count">6 questions</p>
+          </div>
+          <h2 class="t-h2" id="brief-title">Racontez-nous votre&nbsp;projet.</h2>
+        </div>
+
         <p class="brief-form__done" id="form-success" role="status" hidden>
           Merci&nbsp;! Votre brief est bien parti — on revient vers vous sous 48&nbsp;h.
         </p>
 
-        <div class="contact__grid">
+        <ol class="index index--wide contact__guide reveal">
+          <li class="index__row">
+            <span class="index__num">01</span>
+            <span class="index__label">Le contexte</span>
+            <span class="index__note">Marque, événement, équipe, communauté</span>
+          </li>
+          <li class="index__row">
+            <span class="index__num">02</span>
+            <span class="index__label">Les pièces visées</span>
+            <span class="index__note">T-shirt, hoodie, workwear, casquette…</span>
+          </li>
+          <li class="index__row">
+            <span class="index__num">03</span>
+            <span class="index__label">Une date</span>
+            <span class="index__note">Même approximative — un événement, un lancement</span>
+          </li>
+          <li class="index__row">
+            <span class="index__num">04</span>
+            <span class="index__label">Vos références</span>
+            <span class="index__note">Ce que vous aimez, ce que vous fuyez</span>
+          </li>
+        </ol>
 
-          <form class="plate plate--solid brief-form reveal" id="brief-form" novalidate>
-            <div class="head">
-              <p class="t-label">Votre brief</p>
-              <h2 class="t-h2" id="brief-title">Racontez-nous votre&nbsp;projet.</h2>
-              <p>
-                Chaque projet étant unique — matières, techniques d'impression, broderie,
-                volume — nous travaillons exclusivement sur devis sur-mesure. Nous nous
-                adaptons aux budgets des PME tout en garantissant un standard de qualité élevé.
-              </p>
+        <form class="plate plate--solid brief-form reveal" id="brief-form" novalidate>
+
+          <p class="brief-form__intro">
+            Chaque projet étant unique — matières, techniques d'impression, broderie,
+            volume — nous travaillons exclusivement sur devis sur-mesure. Nous nous
+            adaptons aux budgets des PME tout en garantissant un standard de qualité élevé.
+          </p>
+
+          <div class="brief-row" role="group" aria-labelledby="g-identite">
+            <p class="brief-row__num" aria-hidden="true">01</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-identite">Qui êtes-vous&nbsp;?</h3>
+              <p class="brief-row__hint">Pour vous répondre au bon endroit.</p>
             </div>
+            <div class="brief-row__answer brief-row__answer--pair">
+              <div class="field">
+                <label for="f-nom">Nom / Prénom *</label>
+                <input type="text" id="f-nom" name="nom" autocomplete="name" required />
+              </div>
+              <div class="field">
+                <label for="f-structure">Structure</label>
+                <input type="text" id="f-structure" name="structure" autocomplete="organization" placeholder="Entreprise, association, projet" />
+              </div>
+              <div class="field">
+                <label for="f-email">Adresse e-mail *</label>
+                <input type="email" id="f-email" name="email" autocomplete="email" required />
+              </div>
+              <div class="field">
+                <label for="f-tel">Téléphone</label>
+                <input type="tel" id="f-tel" name="tel" autocomplete="tel" />
+              </div>
+            </div>
+          </div>
 
-            <fieldset class="brief-form__group">
-              <legend class="brief-form__legend">Vos coordonnées</legend>
-              <div class="brief-form__fields brief-form__fields--pair">
-                <div class="field">
-                  <label for="f-nom">Nom / Prénom *</label>
-                  <input type="text" id="f-nom" name="nom" autocomplete="name" required />
-                </div>
-                <div class="field">
-                  <label for="f-structure">Structure (entreprise, association, projet)</label>
-                  <input type="text" id="f-structure" name="structure" autocomplete="organization" />
-                </div>
+          <div class="brief-row" role="group" aria-labelledby="g-service">
+            <p class="brief-row__num" aria-hidden="true">02</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-service">De quoi avez-vous besoin&nbsp;?</h3>
+              <p class="brief-row__hint">Plusieurs réponses possibles.</p>
+            </div>
+            <div class="brief-row__answer">
+              <div class="choices">
+                <label class="choice"><input type="checkbox" name="service" value="production" /><span class="choice__text">Production uniquement</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="design-production" /><span class="choice__text">Design + Production</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="full-pack" /><span class="choice__text">Full Pack — design, prod, photo/vidéo</span></label>
+                <label class="choice"><input type="checkbox" name="service" value="conseil" /><span class="choice__text">Je ne sais pas encore</span></label>
               </div>
-              <div class="brief-form__fields brief-form__fields--pair">
-                <div class="field">
-                  <label for="f-email">Adresse e-mail *</label>
-                  <input type="email" id="f-email" name="email" autocomplete="email" required />
-                </div>
-                <div class="field">
-                  <label for="f-tel">Téléphone</label>
-                  <input type="tel" id="f-tel" name="tel" autocomplete="tel" />
-                </div>
-              </div>
-            </fieldset>
+            </div>
+          </div>
 
-            <fieldset class="brief-form__group">
-              <legend class="brief-form__legend">Votre projet</legend>
-              <div class="brief-form__fields">
-                <div class="field">
-                  <span class="field__label" id="f-service-label">Type de service souhaité *</span>
-                  <div class="choices" role="group" aria-labelledby="f-service-label">
-                    <label class="choice"><input type="checkbox" name="service" value="production" /><span>Production uniquement</span></label>
-                    <label class="choice"><input type="checkbox" name="service" value="design-production" /><span>Design + Production</span></label>
-                    <label class="choice"><input type="checkbox" name="service" value="full-pack" /><span>Full Pack (Design, Prod, Photo/Vidéo)</span></label>
-                  </div>
-                </div>
+          <div class="brief-row" role="group" aria-labelledby="g-volume">
+            <p class="brief-row__num" aria-hidden="true">03</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-volume">Quel volume&nbsp;?</h3>
+              <p class="brief-row__hint">Une fourchette suffit.</p>
+            </div>
+            <div class="brief-row__answer">
+              <div class="choices">
+                <label class="choice"><input type="radio" name="volume" value="1-50" /><span class="choice__text">1 – 50 pièces</span></label>
+                <label class="choice"><input type="radio" name="volume" value="50-150" /><span class="choice__text">50 – 150</span></label>
+                <label class="choice"><input type="radio" name="volume" value="150-500" /><span class="choice__text">150 – 500</span></label>
+                <label class="choice"><input type="radio" name="volume" value="500+" /><span class="choice__text">Plus de 500</span></label>
+                <label class="choice"><input type="radio" name="volume" value="inconnu" /><span class="choice__text">À définir</span></label>
               </div>
-              <div class="brief-form__fields brief-form__fields--pair">
-                <div class="field">
-                  <label for="f-volume">Volume estimé (nombre de pièces)</label>
-                  <input type="text" id="f-volume" name="volume" inputmode="numeric" placeholder="ex. 150" />
-                </div>
-                <div class="field">
-                  <label for="f-date">Date de livraison souhaitée</label>
-                  <input type="date" id="f-date" name="date" />
-                </div>
-              </div>
-              <div class="brief-form__fields">
-                <div class="field">
-                  <label for="f-description">Description du projet *</label>
-                  <textarea id="f-description" name="description" rows="5" placeholder="Racontez-nous votre histoire, vos envies, vos objectifs…" required></textarea>
-                </div>
-              </div>
-            </fieldset>
+            </div>
+          </div>
 
-            <fieldset class="brief-form__group">
-              <legend class="brief-form__legend">Vos éléments actuels</legend>
-              <div class="brief-form__fields">
-                <div class="field">
-                  <label for="f-fichier" class="field__file-label">
-                    Charte graphique ou logo (vectoriel / PDF)
-                    <span class="field__file-hint" id="f-fichier-hint">Importer un fichier</span>
-                  </label>
-                  <input type="file" id="f-fichier" name="fichier" accept=".pdf,.ai,.eps,.svg,.png,.jpg" />
-                </div>
+          <div class="brief-row" role="group" aria-labelledby="g-date">
+            <p class="brief-row__num" aria-hidden="true">04</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-date">Pour quand&nbsp;?</h3>
+              <p class="brief-row__hint">Une date d'événement, un lancement.</p>
+            </div>
+            <div class="brief-row__answer">
+              <div class="field">
+                <label for="f-date">Date de livraison souhaitée</label>
+                <input type="date" id="f-date" name="date" />
               </div>
-            </fieldset>
+            </div>
+          </div>
 
+          <div class="brief-row" role="group" aria-labelledby="g-projet">
+            <p class="brief-row__num" aria-hidden="true">05</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-projet">Racontez-nous.</h3>
+              <p class="brief-row__hint">Contexte, envies, pièces envisagées, références.</p>
+            </div>
+            <div class="brief-row__answer">
+              <div class="field">
+                <label for="f-description">Description du projet *</label>
+                <textarea id="f-description" name="description" rows="6" placeholder="Votre histoire, vos objectifs, ce que vos gens doivent ressentir en portant la pièce…" required></textarea>
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-row" role="group" aria-labelledby="g-fichier">
+            <p class="brief-row__num" aria-hidden="true">06</p>
+            <div class="brief-row__ask">
+              <h3 class="brief-row__title" id="g-fichier">Vos éléments actuels</h3>
+              <p class="brief-row__hint">Facultatif, mais ça nous fait gagner un aller-retour.</p>
+            </div>
+            <div class="brief-row__answer">
+              <div class="field">
+                <label for="f-fichier" class="field__file-label">
+                  Charte graphique ou logo (vectoriel / PDF)
+                  <span class="field__file-hint" id="f-fichier-hint">Importer un fichier</span>
+                </label>
+                <input type="file" id="f-fichier" name="fichier" accept=".pdf,.ai,.eps,.svg,.png,.jpg" />
+              </div>
+            </div>
+          </div>
+
+          <div class="brief-form__foot">
             <p class="brief-form__error" id="form-error" role="alert" hidden></p>
-            <button type="submit" class="btn btn--primary btn--full">Envoyer mon brief</button>
-          </form>
+            <button type="submit" class="btn btn--primary brief-form__send">Envoyer mon brief
+              <svg class="arrow" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 12h15M13 6l6 6-6 6" /></svg>
+            </button>
+            <p class="brief-form__legal">Les champs marqués d'une astérisque sont obligatoires. Vos informations ne servent qu'à établir votre devis.</p>
+          </div>
 
-          <aside class="contact__aside">
-            <div class="plate reveal">
-              <p class="t-label">Le réseau</p>
-              <h2 class="t-h3">Où nous&nbsp;trouver</h2>
-              <dl class="specs">
-                <div class="specs__row">
-                  <dt>Atelier</dt>
-                  <dd>Lausanne, Suisse</dd>
-                </div>
-                <div class="specs__row">
-                  <dt>Production</dt>
-                  <dd>Lausanne &amp; Portugal</dd>
-                </div>
-                <div class="specs__row">
-                  <dt>Réponse</dt>
-                  <dd>Estimation claire sous 48&nbsp;h</dd>
-                </div>
-              </dl>
-            </div>
-          </aside>
+        </form>
 
-        </div>
       </div>
     </section>
 
@@ -190,14 +256,6 @@
       <p class="footer__logo">
         <img class="footer__logo-mark" src="assets/logo/memories-prod.svg" alt="Memories Prod." width="291" height="28" />
       </p>
-      <nav class="footer__legend" aria-label="Les cinq lignes du réseau">
-        <a href="studio.html" class="footer__line"><span class="dot dot--xs dot--1" aria-hidden="true"></span>Studio</a>
-        <a href="services.html" class="footer__line"><span class="dot dot--xs dot--2" aria-hidden="true"></span>Services</a>
-        <a href="realisations.html" class="footer__line"><span class="dot dot--xs dot--3" aria-hidden="true"></span>Réalisations</a>
-        <a href="atelier.html" class="footer__line"><span class="dot dot--xs dot--4" aria-hidden="true"></span>Atelier</a>
-        <a href="contact.html" class="footer__line"><span class="dot dot--xs dot--5" aria-hidden="true"></span>Contact</a>
-      </nav>
-      <p class="footer__meta t-small">Atelier — Lausanne, Suisse · Production — Lausanne &amp; Portugal</p>
       <p class="footer__copy t-small">© 2026 Memories Store. Tous droits réservés.</p>
     </div>
   </footer>
